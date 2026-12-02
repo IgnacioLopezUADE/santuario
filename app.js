@@ -171,7 +171,6 @@ function detailsHTML(p) {
          <div>
            <div class="detail-label">Jugando ahora</div>
            <div class="detail-value">No está en partida</div>
-           <div class="detail-sub">Se revisa cada ~5 minutos</div>
          </div>
        </div>`;
   const top = p.topChampion
@@ -210,11 +209,12 @@ function accountCardHTML(p, { removable = true, position = null } = {}) {
           <img src="${escapeHTML(p.profileIconUrl)}" alt="" loading="lazy" />
         </div>
         <div class="card-identity">
-          <div class="card-name">${escapeHTML(p.gameName)} <span class="tag">#${escapeHTML(p.tagLine)}</span></div>
+          <div class="card-name-row">
+            <div class="card-name">${escapeHTML(p.gameName)} <span class="tag">#${escapeHTML(p.tagLine)}</span></div>
+            ${p.live ? `<span class="live-pill" title="${escapeHTML(liveLabel(p.live))}"><span class="live-dot" aria-hidden="true"></span>En vivo</span>` : ''}
+          </div>
           <div class="card-meta">
-            ${p.live
-              ? `<span class="live-badge"><span class="live-dot" aria-hidden="true"></span>En partida <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></span>`
-              : `<span>${escapeHTML(platformLabel)}</span>${p.level ? `<span>· Nivel ${p.level}</span>` : ''}${p.stale ? '<span>· sin actualizar</span>' : ''}`}
+            <span>${escapeHTML(platformLabel)}</span>${p.level ? `<span>· Nivel ${p.level}</span>` : ''}${p.stale ? '<span>· sin actualizar</span>' : ''}
           </div>
         </div>
       </div>
