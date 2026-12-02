@@ -1,0 +1,54 @@
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # GitHub lo corre "cada 5 min" como mínimo; en la práctica puede demorar más
+  push:
+    branches: [main]        # se dispara al agregar/quitar cuentas desde el modo administrador
+  workflow_dispatch:        # botón "Run workflow" en la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: santuario
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Armar el sitio
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js _site/
+          cp -r img data _site/
+          touch _site/.nojekyll
+
+      - name: Consultar la API de Riot
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/actualizar.mjs _site/data.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
