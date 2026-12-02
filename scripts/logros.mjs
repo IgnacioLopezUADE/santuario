@@ -263,6 +263,13 @@ export function summarize(state, empezado) {
   const clean = (o) => (o ? { ...o, key: undefined } : null);
   const r = state.records || {};
 
+  // Campeón más jugado en SoloQ de cada cuenta (para el desplegable de la tabla)
+  const soloTop = {};
+  for (const [key, st2] of Object.entries(state.stats || {})) {
+    const best = Object.entries(st2.champs || {}).sort((x, y) => y[1] - x[1])[0];
+    if (best) soloTop[key] = { champion: best[0], games: best[1] };
+  }
+
   return {
     inicio: state.inicio,
     empezado,
@@ -289,6 +296,7 @@ export function summarize(state, empezado) {
     peorKda: withKda.length > 1 ? withKda[withKda.length - 1] : null,
     granjero: bestAvg((s) => s.cs / Math.max(1, s.minutes)),
     ojoHalcon: bestAvg((s) => s.vision / s.games),
+    soloTop,
     partidas: state.partidas || 0,
     minPartidasKda: MIN_GAMES,
   };

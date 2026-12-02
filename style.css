@@ -270,14 +270,15 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
 }
 .remove:hover{ color: var(--loss); border-color: var(--loss); }
 
-/* detalle desplegado */
+/* detalle desplegado: en vivo = 3 columnas (jugando, más jugado SoloQ, maestría); si no, 2 centradas */
 .detail{
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 10px;
-  padding: 2px 18px 18px 76px;
+  padding: 4px 18px 18px;
   background: var(--panel-2);
 }
+.detail.is-three{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.detail.is-two{ grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; }
 .detail-item{
   display: flex;
   align-items: center;
@@ -467,7 +468,7 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
       'pos elo    wr';
   }
   .remove{ grid-area: x; }
-  .detail{ flex-direction: column; padding: 2px 14px 16px; }
+  .detail.is-three, .detail.is-two{ grid-template-columns: 1fr; padding: 2px 14px 16px; }
   .logro{ grid-template-columns: 40px minmax(0, 1fr); row-gap: 4px; padding: 12px 14px; }
   .logro-who{ grid-column: 2; text-align: left; max-width: none; }
 }

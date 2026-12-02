@@ -151,34 +151,32 @@ function liveLabel(live) {
   return `${live.champion?.name || 'un campeón'} en ${live.queueLabel}`;
 }
 
+function detailItem(champ, label, value, sub, extraClass = '') {
+  return `<div class="detail-item ${extraClass}">
+      ${champThumb(champ)}
+      <div>
+        <div class="detail-label">${label}</div>
+        <div class="detail-value">${value}</div>
+        ${sub ? `<div class="detail-sub">${sub}</div>` : ''}
+      </div>
+    </div>`;
+}
+
 function detailsHTML(p) {
-  const live = p.live
-    ? `<div class="detail-item is-live">
-         ${champThumb(p.live.champion)}
-         <div>
-           <div class="detail-label">Jugando ahora</div>
-           <div class="detail-value">${escapeHTML(p.live.champion?.name || 'Campeón desconocido')}</div>
-           <div class="detail-sub">${escapeHTML(p.live.queueLabel)}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></div>
-         </div>
-       </div>`
-    : '';
-  const top = p.topChampion
-    ? `<div class="detail-item">
-         ${champThumb(p.topChampion)}
-         <div>
-           <div class="detail-label">Campeón más jugado</div>
-           <div class="detail-value">${escapeHTML(p.topChampion.name)}</div>
-           <div class="detail-sub">${Number(p.topChampion.points).toLocaleString('es-AR')} puntos de maestría, nivel ${p.topChampion.level}</div>
-         </div>
-       </div>`
-    : `<div class="detail-item">
-         ${champThumb(null)}
-         <div>
-           <div class="detail-label">Campeón más jugado</div>
-           <div class="detail-value">Sin datos todavía</div>
-         </div>
-       </div>`;
-  return `<div class="detail" role="row">${live}${top}</div>`;
+  const items = [];
+  if (p.live) {
+    items.push(detailItem(p.live.champion, 'Jugando ahora',
+      escapeHTML(p.live.champion?.name || 'Campeón desconocido'),
+      `${escapeHTML(p.live.queueLabel)}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span>`, 'is-live'));
+  }
+  const solo = state.data?.logros?.soloTop?.[keyOf(p)];
+  items.push(solo
+    ? detailItem({ name: solo.champion }, 'Más jugado en SoloQ', escapeHTML(solo.champion), `${plural(solo.games, 'partida', 'partidas')} en el challenge`)
+    : detailItem(null, 'Más jugado en SoloQ', 'Sin partidas todavía', 'Cuenta desde el inicio del challenge'));
+  items.push(p.topChampion
+    ? detailItem(p.topChampion, 'Más maestría', escapeHTML(p.topChampion.name), `${Number(p.topChampion.points).toLocaleString('es-AR')} puntos, nivel ${p.topChampion.level}`)
+    : detailItem(null, 'Más maestría', 'Sin datos todavía', ''));
+  return `<div class="detail ${p.live ? 'is-three' : 'is-two'}" role="row">${items.join('')}</div>`;
 }
 
 function rowHTML(p, position, isAdmin) {
