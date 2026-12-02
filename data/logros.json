@@ -1,4 +1,5 @@
 {
+ "version": 2,
  "inicio": "2026-12-01",
  "empezado": true,
  "partidas": 3,
@@ -22,7 +23,12 @@
    "deaths": 24,
    "assists": 18,
    "pentas": 0,
-   "mvps": 0
+   "mvps": 0,
+   "champs": {
+    "Trundle": 1,
+    "Tryndamere": 1,
+    "Hecarim": 1
+   }
   }
  },
  "processed": [
