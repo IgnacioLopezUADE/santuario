@@ -335,6 +335,7 @@ const LOGRO_ICONS = {
   primeraSangre: 'item/3072.png',             // La Sanguinaria
   fbRapida: 'spell/SummonerFlash.png',        // Destello
   loboSolitario: 'champion/Warwick.png',      // Warwick
+  demoledor: 'item/3748.png',                 // Hidra Titánica
   masPartidas: 'item/3157.png',               // Reloj de Arena de Zhonya
   unCampeon: 'item/1056.png',                 // Sortija de Doran
   coleccionista: 'item/6676.png',             // El Coleccionista
@@ -402,6 +403,7 @@ function renderLogros(l) {
     top(l.primeraSangre, 'Primera sangre', 'Más first bloods', ico('primeraSangre'), (v) => plural(v, 'first blood', 'first bloods')),
     record(l.fbRapida, 'Kill más tempranera', 'First blood más rápida', ico('fbRapida'), (x) => `En el minuto ${dur(x.seconds)} con ${escapeHTML(x.champion)}`),
     top(l.loboSolitario, 'Lobo solitario', 'Más solo kills', ico('loboSolitario'), (v) => plural(v, 'solo kill', 'solo kills')),
+    top(l.demoledor, 'Demoledor', 'Más torres destruidas', ico('demoledor'), (v) => plural(v, 'torre destruida', 'torres destruidas')),
   ];
 
   const uc = l.unCampeon;

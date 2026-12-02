@@ -22,7 +22,7 @@ const SOLO_QUEUE = 420;
 const MIN_GAMES = 5;               // mínimo de partidas para promedios (KDA, CS/min, visión)
 const MAX_MATCHES_PER_RUN = 40;    // para no pasarnos del límite de la API
 const MAX_PROCESSED = 4000;
-const STATE_VERSION = 4;           // 4: Aegis of Valor (partidas con autofill)
+const STATE_VERSION = 5;           // 5: torres destruidas (Demoledor)
 
 const PLATFORM_TO_REGION = {
   na1: 'americas', br1: 'americas', la1: 'americas', la2: 'americas',
@@ -53,7 +53,7 @@ function newStats(player) {
   return {
     gameName: player.gameName, tagLine: player.tagLine,
     games: 0, wins: 0, kills: 0, deaths: 0, assists: 0, pentas: 0, mvps: 0,
-    firstBloods: 0, soloKills: 0, cs: 0, minutes: 0, vision: 0, aegis: 0, aegisWins: 0,
+    firstBloods: 0, soloKills: 0, cs: 0, minutes: 0, vision: 0, aegis: 0, aegisWins: 0, turrets: 0,
     champs: {}, results: [], // results: [finDePartidaMs, 1 = victoria | 0 = derrota]
   };
 }
@@ -186,6 +186,7 @@ export function applyMatch(state, match, byPuuid, champions = {}) {
     s.assists += x.assists || 0;
     s.pentas += x.pentaKills || 0;
     s.firstBloods += x.firstBloodKill ? 1 : 0;
+    s.turrets = (s.turrets || 0) + (x.turretTakedowns || 0);
     s.soloKills += x.challenges?.soloKills || 0;
     s.cs += (x.totalMinionsKilled || 0) + (x.neutralMinionsKilled || 0);
     s.minutes += minutes;
@@ -277,6 +278,7 @@ export function summarize(state, empezado) {
     primeraSangre: maxBy('firstBloods'),
     fbRapida: r.fbRapida || null,
     loboSolitario: maxBy('soloKills'),
+    demoledor: maxBy('turrets'),
     masPartidas: maxBy('games'),
     unCampeon,
     coleccionista: maxOf(stats, (s) => Object.keys(s.champs || {}).length),
