@@ -51,6 +51,21 @@ button, input, select{ font: inherit; color: inherit; }
 :focus-visible{ outline: 2px solid var(--violet-soft); outline-offset: 2px; border-radius: 6px; }
 .hidden{ display: none !important; }
 
+/* PRUEBA: imagen de fondo fija con un velo oscuro y violeta encima */
+body::before{
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(15,13,19,.80) 0%, rgba(15,13,19,.86) 45%, rgba(15,13,19,.94) 100%),
+    linear-gradient(135deg, rgba(91,52,190,.30), rgba(35,26,58,.10) 60%),
+    url('img/fondo.jpg') center / cover no-repeat;
+  pointer-events: none;
+}
+body{ background: var(--bg); }
+.sky{ display: none; }
+
 /* El cielo del GIF, muy difuminado, fundiéndose con la noche */
 .sky{
   position: absolute;
