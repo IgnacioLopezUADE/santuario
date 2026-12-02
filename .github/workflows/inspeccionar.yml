@@ -21,3 +21,4 @@ jobs:
       - run: node scripts/inspeccionar.mjs
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          SOLO_ROLES: '1'
