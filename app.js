@@ -361,9 +361,6 @@ function renderLogros(l) {
   const section = $('logros');
   if (!l) { section.classList.add('hidden'); return; }
   section.classList.remove('hidden');
-  $('logrosIntro').textContent = l.empezado
-    ? `Partidas de Solo/Duo desde el ${fecha(l.inicio + 'T12:00:00-03:00', true)}.`
-    : `El challenge arranca el ${fecha(l.inicio + 'T12:00:00-03:00', true)}. Desde ese día se empiezan a contar los logros.`;
 
   const nadie = (name, label, icon, detail = '') => logroCard({ icon, name, label, value: 'Nadie todavía', detail, empty: true });
   // Logro "quién tiene más": { value, players }
@@ -383,7 +380,7 @@ function renderLogros(l) {
     const f = l.firsts?.[tier];
     const icon = `<img class="logro-emblem" src="img/ranks/${tier.toLowerCase()}.png" alt="" width="40" height="40" />`;
     escalada.push(f
-      ? logroCard({ icon, name: TIER_LOGRO[tier], label: `Primero en ${TIER_NAMES[tier]}`, value: escapeHTML(f.gameName), detail: f.alInicio ? 'Ya estaba al empezar el challenge' : `El ${fecha(f.at)}` })
+      ? logroCard({ icon, name: TIER_LOGRO[tier], label: `Primero en ${TIER_NAMES[tier]}`, value: escapeHTML(f.gameName), detail: `El ${fecha(f.at)}` })
       : nadie(TIER_LOGRO[tier], `Primero en ${TIER_NAMES[tier]}`, icon));
   }
   escalada.push(top(l.escudoValor, 'Escudo de valor', 'Más partidas con Aegis of Valor', ico('escudoValor'), (v) => `Le tocó Aegis ${plural(v, 'vez', 'veces')}`));

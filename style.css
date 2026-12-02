@@ -124,6 +124,7 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
   text-align: center;
   margin: 24px 0 8px;
 }
+.section-gap{ height: 20px; }
 .section-sub{ text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 28px; min-height: 1.5em; }
 
 /* ---------- En vivo ---------- */

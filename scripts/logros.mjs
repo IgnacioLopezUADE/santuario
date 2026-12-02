@@ -4,8 +4,8 @@
 //
 // Cuentan solo partidas de Solo/Duo (cola 420) jugadas desde "inicio" (data/challenge.json),
 // sin remakes (menos de 5 minutos).
-// - Primero en Diamante / Maestro / Gran Maestro / Retador: primera actualización en la que
-//   alguien aparece en ese tier o más arriba. Queda para siempre aunque después baje.
+// - Primero en Diamante / Maestro / Gran Maestro / Retador: el primero que SUBE a ese tier
+//   (o más arriba) después del inicio. Queda para siempre aunque después baje.
 // - Aegis of Valor: Riot no lo informa directo, pero cada partida dice si al jugador le tocó
 //   autofill (selectedRolePreferences = "<rol>.AUTOFILL...."), que es cuando se activa el Aegis.
 //   Desde el parche 26.15, una victoria con Aegis da LP doble.
@@ -37,15 +37,15 @@ const eloScore = (p) => tierIndex(p.tier) * 1_000_000 + (APEX.includes(p.tier) ?
 const kdaOf = (k, d, a) => (k + a) / Math.max(1, d);
 const round2 = (n) => Math.round(n * 100) / 100;
 
-// "2027-01-07" -> medianoche en Argentina
+// "2027-01-07" -> medianoche en Argentina; también acepta fecha y hora ("2026-12-02T01:55:00-03:00")
 export function inicioMs(inicio) {
-  return Date.parse(`${inicio}T00:00:00-03:00`);
+  return String(inicio).includes('T') ? Date.parse(inicio) : Date.parse(`${inicio}T00:00:00-03:00`);
 }
 
 export function emptyState(inicio) {
   return {
     version: STATE_VERSION, inicio, empezado: false, partidas: 0,
-    firsts: {}, firstPenta: null, records: {}, stats: {}, processed: [],
+    firsts: {}, baseTier: {}, firstPenta: null, records: {}, stats: {}, processed: [],
   };
 }
 
@@ -67,22 +67,28 @@ export async function updateLogros({ state, config, players, riot, champions = {
   }
   if ((state.version || 1) < STATE_VERSION) {
     log('Logros: formato nuevo, vuelvo a leer las partidas.');
-    state = { ...emptyState(inicio), empezado: state.empezado, firsts: state.firsts || {} };
+    state = { ...emptyState(inicio), empezado: state.empezado, firsts: state.firsts || {}, baseTier: state.baseTier || {} };
   }
   const start = inicioMs(inicio);
   if (now < start) return { state, summary: summarize(state, false) };
 
   const nowIso = new Date(now).toISOString();
-  const firstRun = !state.empezado;
   const active = players.filter((p) => !p.stale && p.puuid);
 
-  // 1) Primeros en llegar a cada tier (solo Solo/Duo)
+  // 1) Primeros en llegar a cada tier (solo Solo/Duo). Cuenta solo si la cuenta SUBIÓ a ese
+  //    tier después del inicio: se guarda el tier que tenía la primera vez que se la vio.
+  state.baseTier ||= {};
+  for (const p of active) {
+    const k = keyOf(p);
+    if (!(k in state.baseTier)) state.baseTier[k] = p.queueType === 'solo' && p.tier ? tierIndex(p.tier) : -1;
+  }
   for (const tier of FIRST_TIERS) {
     if (state.firsts[tier]) continue;
-    const reached = active.filter((p) => p.queueType === 'solo' && p.tier && tierIndex(p.tier) >= tierIndex(tier));
+    const reached = active.filter((p) => p.queueType === 'solo' && p.tier
+      && tierIndex(p.tier) >= tierIndex(tier) && state.baseTier[keyOf(p)] < tierIndex(tier));
     if (!reached.length) continue;
     const best = reached.sort((a, b) => eloScore(b) - eloScore(a))[0];
-    state.firsts[tier] = { key: keyOf(best), gameName: best.gameName, tagLine: best.tagLine, at: nowIso, alInicio: firstRun };
+    state.firsts[tier] = { key: keyOf(best), gameName: best.gameName, tagLine: best.tagLine, at: nowIso };
     log(`Logros: ${best.gameName} es el primero en ${tier}.`);
   }
   state.empezado = true;
