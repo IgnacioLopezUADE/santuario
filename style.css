@@ -495,10 +495,10 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
 
 /* PRUEBA: tabla y logros semitransparentes para que se vea el fondo */
 .board, .logro-group{
-  background: rgba(21, 18, 26, .66);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(21, 18, 26, .45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
-.row:hover, .row[aria-expanded="true"], .detail{ background: rgba(32, 27, 40, .55); }
-.detail-item{ background: rgba(21, 18, 26, .7); }
-.detail-item.is-live{ background: rgba(35, 26, 58, .8); }
+.row:hover, .row[aria-expanded="true"], .detail{ background: rgba(32, 27, 40, .4); }
+.detail-item{ background: rgba(21, 18, 26, .55); }
+.detail-item.is-live{ background: rgba(35, 26, 58, .65); }
