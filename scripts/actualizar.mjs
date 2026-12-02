@@ -7,6 +7,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { updateLogros } from './logros.mjs';
 
 const OUT = process.argv[2] || 'data.json';
 const RIOT_API_KEY = process.env.RIOT_API_KEY || '';
@@ -211,13 +212,41 @@ export async function run({ accounts, fetchImpl = fetch, previous = undefined } 
     await sleep(150);
   }
 
-  return { generatedAt: new Date().toISOString(), notice, players, errors };
+  const data = { generatedAt: new Date().toISOString(), notice, players, errors };
+  Object.defineProperty(data, 'champions', { value: dd.champions, enumerable: false });
+  return data;
+}
+
+async function readJson(path, fallback) {
+  try { return JSON.parse(await readFile(path, 'utf8')); } catch { return fallback; }
 }
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
   const accounts = JSON.parse(await readFile('data/accounts.json', 'utf8'));
   const data = await run({ accounts });
+
+  // Logros: el estado vive en data/logros.json (la Action lo sube al repo si cambió)
+  const config = await readJson('data/challenge.json', {});
+  const before = await readJson('data/logros.json', null);
+  if (!data.notice) {
+    try {
+      const { state, summary } = await updateLogros({
+        state: before, config, players: data.players, champions: data.champions,
+        riot: (url) => riot(url),
+      });
+      data.logros = summary;
+      const next = JSON.stringify(state, null, 1) + '\n';
+      if (next !== (before ? JSON.stringify(before, null, 1) + '\n' : '')) await writeFile('data/logros.json', next);
+    } catch (e) {
+      console.warn('No pude actualizar los logros:', e.message);
+    }
+  }
+  if (!data.logros && before) {
+    const { summarize, inicioMs } = await import('./logros.mjs');
+    data.logros = summarize(before, Date.now() >= inicioMs(before.inicio));
+  }
+
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(data));
   const enPartida = data.players.filter((p) => p.live).length;

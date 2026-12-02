@@ -65,6 +65,14 @@ Son los emblemas oficiales del juego. Para bajarlos (una sola vez): **Actions �
 
 Tocando una fila se despliega qué campeón está jugando (si está en partida) y su campeón más jugado, que es el de más puntos de maestría. Por ahora los campeones se muestran con sus iniciales. Para usar fotos, cambiá `USE_CHAMPION_PHOTOS` a `true` al principio de `app.js`.
 
+## Logros
+
+Debajo de la tabla: primero en Diamante, Maestro, Gran Maestro y Retador (Solo/Duo), primera pentakill, más pentakills, más MVPs, y mejor y peor KDA (mínimo 5 partidas).
+
+- Cuentan las partidas de Solo/Duo desde la fecha de `data/challenge.json` (`"inicio": "AAAA-MM-DD"`). **Si cambiás la fecha, los logros arrancan de cero.**
+- El estado se guarda en `data/logros.json`; lo actualiza la Action sola, no hace falta tocarlo.
+- MVP: Riot no da ese dato, así que es el de mejor KDA del equipo ganador.
+
 ## Si usás dominio propio
 
 Escribí el repo a mano al principio de `app.js`: `const CONFIG = { repo: 'usuario/santuario' };`

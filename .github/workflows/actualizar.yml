@@ -8,7 +8,7 @@ on:
   workflow_dispatch:        # botón "Run workflow" en la pestaña Actions
 
 permissions:
-  contents: read
+  contents: write   # para guardar data/logros.json
   pages: write
   id-token: write
 
@@ -45,6 +45,20 @@ jobs:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: node scripts/actualizar.mjs _site/data.json
+
+      - name: Guardar logros
+        run: |
+          [ -f data/logros.json ] || exit 0
+          if git ls-files --error-unmatch data/logros.json >/dev/null 2>&1 && git diff --quiet -- data/logros.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/logros.json
+          git commit -m "Actualizar logros"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 3
+          done
+          echo "::warning::No se pudo guardar data/logros.json; se reintenta en la próxima corrida."
 
       - uses: actions/upload-pages-artifact@v3
         with:

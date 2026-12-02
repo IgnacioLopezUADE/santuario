@@ -269,6 +269,7 @@ function render() {
   });
 
   renderLiveStrip(players);
+  renderLogros(d.logros);
   renderAdminPanel();
   renderUpdated();
 }
@@ -309,6 +310,93 @@ function renderAdminPanel() {
   panel.innerHTML = items.join('');
   panel.classList.toggle('hidden', items.length === 0);
   panel.querySelectorAll('[data-remove]').forEach((btn) => btn.addEventListener('click', () => removeAccount(btn.dataset.remove, btn.dataset.label)));
+}
+
+// ---------- logros ----------
+const TIER_NAMES = { DIAMOND: 'Diamante', MASTER: 'Maestro', GRANDMASTER: 'Gran Maestro', CHALLENGER: 'Retador' };
+
+function fecha(iso, withYear = false) {
+  return new Date(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'America/Argentina/Buenos_Aires' });
+}
+
+function names(list) {
+  const n = list.map((p) => escapeHTML(p.gameName));
+  return n.length <= 1 ? n.join('') : `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}`;
+}
+
+const fmt = (n, d = 1) => Number(n).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function logroCard({ icon, label, value, detail, empty }) {
+  return `
+    <article class="logro ${empty ? 'is-empty' : ''}">
+      <div class="logro-icon" aria-hidden="true">${icon}</div>
+      <div class="logro-body">
+        <div class="logro-label">${label}</div>
+        <div class="logro-value">${value}</div>
+        ${detail ? `<div class="logro-detail">${detail}</div>` : ''}
+      </div>
+    </article>`;
+}
+
+function renderLogros(l) {
+  const section = $('logros');
+  if (!l) { section.classList.add('hidden'); return; }
+  section.classList.remove('hidden');
+  $('logrosIntro').textContent = l.empezado
+    ? `Desde el ${fecha(l.inicio + 'T12:00:00-03:00', true)}, en partidas de Solo/Duo.`
+    : `El challenge arranca el ${fecha(l.inicio + 'T12:00:00-03:00', true)}. Desde ese día se empiezan a contar los logros.`;
+
+  const cards = [];
+  for (const tier of ['DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER']) {
+    const f = l.firsts?.[tier];
+    cards.push(logroCard({
+      icon: `<img src="img/ranks/${tier.toLowerCase()}.png" alt="" width="40" height="40" />`,
+      label: `Primero en ${TIER_NAMES[tier]}`,
+      value: f ? escapeHTML(f.gameName) : 'Nadie todavía',
+      detail: f ? (f.alInicio ? 'Ya estaba al empezar el challenge' : `El ${fecha(f.at)}`) : '',
+      empty: !f,
+    }));
+  }
+
+  const fp = l.firstPenta;
+  cards.push(logroCard({
+    icon: '<span class="logro-glyph">5</span>',
+    label: 'Primera pentakill',
+    value: fp ? escapeHTML(fp.gameName) : 'Nadie todavía',
+    detail: fp ? `Con ${escapeHTML(fp.champion)}, el ${fecha(fp.at)}` : '',
+    empty: !fp,
+  }));
+
+  const mp = l.masPentas;
+  cards.push(logroCard({
+    icon: '<span class="logro-glyph">⚔</span>',
+    label: 'Más pentakills',
+    value: mp ? names(mp.players) : 'Nadie todavía',
+    detail: mp ? `${mp.value} ${mp.value === 1 ? 'pentakill' : 'pentakills'}` : '',
+    empty: !mp,
+  }));
+
+  const mv = l.masMvps;
+  cards.push(logroCard({
+    icon: '<span class="logro-glyph">★</span>',
+    label: 'Más MVPs',
+    value: mv ? names(mv.players) : 'Nadie todavía',
+    detail: mv ? `${mv.value} ${mv.value === 1 ? 'partida' : 'partidas'} como MVP` : '',
+    empty: !mv,
+  }));
+
+  const kdaCard = (k, label, glyph) => logroCard({
+    icon: `<span class="logro-glyph">${glyph}</span>`,
+    label,
+    value: k ? `${escapeHTML(k.gameName)} <span class="logro-num">${fmt(k.kda, 2)}</span>` : 'Sin datos todavía',
+    detail: k ? `${fmt(k.avg.k)} / ${fmt(k.avg.d)} / ${fmt(k.avg.a)} de promedio en ${k.games} partidas` : `Hace falta jugar ${l.minPartidasKda} partidas`,
+    empty: !k,
+  });
+  cards.push(kdaCard(l.mejorKda, 'Mejor KDA', '▲'));
+  cards.push(kdaCard(l.peorKda, 'Peor KDA', '▼'));
+
+  $('logrosGrid').innerHTML = cards.join('');
+  $('logrosNota').textContent = `MVP: el de mejor KDA del equipo ganador (Riot no da este dato, lo calculamos nosotros). KDA: (kills + asistencias) / muertes, con un mínimo de ${l.minPartidasKda} partidas. No cuentan los remakes.`;
 }
 
 // cronómetros en vivo
