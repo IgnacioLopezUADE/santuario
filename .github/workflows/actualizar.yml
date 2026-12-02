@@ -39,6 +39,9 @@ jobs:
           cp index.html style.css app.js _site/
           cp -r img data _site/
           touch _site/.nojekyll
+          # versión en los archivos para que el navegador no muestre una copia vieja
+          V="${GITHUB_SHA::7}"
+          sed -i "s#href=\"style.css\"#href=\"style.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" _site/index.html
 
       - name: Consultar la API de Riot
         env:
