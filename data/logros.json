@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "inicio": "2026-12-01",
  "empezado": true,
  "partidas": 3,
@@ -10,56 +10,6 @@
    "tagLine": "LAS",
    "at": "2026-12-02T01:47:19.995Z",
    "alInicio": true
-  }
- },
- "ladder": {
-  "lolw#asd@la2": {
-   "gameName": "lolw",
-   "tagLine": "asd",
-   "base": 2227,
-   "baseLabel": "Esmeralda II 27 LP",
-   "now": 2227,
-   "nowLabel": "Esmeralda II 27 LP"
-  },
-  "mazorhae#las@la2": {
-   "gameName": "Mazorhae",
-   "tagLine": "LAS",
-   "base": 2675,
-   "baseLabel": "Diamante II 75 LP",
-   "now": 2675,
-   "nowLabel": "Diamante II 75 LP"
-  },
-  "princesa#mercy@la2": {
-   "gameName": "princesa",
-   "tagLine": "mercy",
-   "base": 1230,
-   "baseLabel": "Oro IV 30 LP",
-   "now": 1230,
-   "nowLabel": "Oro IV 30 LP"
-  },
-  "jinetecromado#911@la2": {
-   "gameName": "JINETECROMADO",
-   "tagLine": "911",
-   "base": 2616,
-   "baseLabel": "Diamante II 16 LP",
-   "now": 2616,
-   "nowLabel": "Diamante II 16 LP"
-  },
-  "ort lonida#023@la2": {
-   "gameName": "ORT Lonida",
-   "tagLine": "023",
-   "base": 2675,
-   "baseLabel": "Diamante II 75 LP",
-   "now": 2675,
-   "nowLabel": "Diamante II 75 LP"
-  },
-  "ronaldinio#las@la2": {
-   "gameName": "RONALDINIO",
-   "tagLine": "LAS",
-   "base": 2280,
-   "baseLabel": "Esmeralda II 80 LP",
-   "now": 2280,
-   "nowLabel": "Esmeralda II 80 LP"
   }
  },
  "firstPenta": null,
@@ -123,6 +73,8 @@
    "cs": 722,
    "minutes": 91.71666666666667,
    "vision": 68,
+   "aegis": 0,
+   "aegisWins": 0,
    "champs": {
     "Trundle": 1,
     "Tryndamere": 1,
