@@ -7,7 +7,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { updateLogros } from './logros.mjs';
+import { updateLogros, inicioMs } from './logros.mjs';
 
 const OUT = process.argv[2] || 'data.json';
 const RIOT_API_KEY = process.env.RIOT_API_KEY || '';
@@ -227,7 +227,11 @@ if (isMain) {
   const data = await run({ accounts });
 
   // Logros: el estado vive en data/logros.json (la Action lo sube al repo si cambió)
-  const config = await readJson('data/challenge.json', {});
+  const raw = await readJson('data/challenge.json', {});
+  // Si llegó la fecha de "reinicio" (inicio de la temporada), los logros arrancan de cero ese día.
+  const reinicio = raw.reinicio && Date.now() >= inicioMs(raw.reinicio);
+  const config = { ...raw, inicio: reinicio ? raw.reinicio : raw.inicio };
+  if (reinicio) console.log(`Logros: temporada nueva desde ${raw.reinicio}.`);
   const before = await readJson('data/logros.json', null);
   if (!data.notice) {
     try {
@@ -243,7 +247,7 @@ if (isMain) {
     }
   }
   if (!data.logros && before) {
-    const { summarize, inicioMs } = await import('./logros.mjs');
+    const { summarize } = await import('./logros.mjs');
     data.logros = summarize(before, Date.now() >= inicioMs(before.inicio));
   }
 
