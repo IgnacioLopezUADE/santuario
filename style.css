@@ -669,3 +669,64 @@ a{ color: var(--gold); }
 
 @media (max-width: 860px){ .logros-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px){ .logros-grid{ grid-template-columns: 1fr; } }
+
+/* ---------- Fondo decorativo (campeones) ---------- */
+/* Capa fija detrás de todo. Los campeones se desvanecen hacia el centro
+   para no tapar la tabla. */
+.bg-art{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-arriba{
+  position: absolute;
+  top: -40px; left: 0; right: 0;
+  height: 520px;
+  background: url("img/fondos/arriba.webp") center 20% / cover no-repeat;
+  opacity: .28;
+  -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 25%, transparent 100%);
+  animation: bg-aparecer 1.2s ease-out both;
+}
+.bg-fig{
+  position: absolute;
+  bottom: 0;
+  opacity: .6;
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+  animation: bg-aparecer 1.2s ease-out both;
+}
+.bg-fig--izq{
+  left: -330px;
+  height: min(86vh, 900px);
+  aspect-ratio: 1390 / 900;
+  background-image: url("img/fondos/izquierda.webp");
+  -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 70%, transparent);
+          mask-image: linear-gradient(90deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 70%, transparent);
+}
+.bg-fig--der{
+  right: 0;
+  height: min(86vh, 760px);
+  aspect-ratio: 493 / 667;
+  background-image: url("img/fondos/derecha.webp");
+  -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 70%, transparent);
+          mask-image: linear-gradient(270deg, #000 45%, transparent 92%), linear-gradient(0deg, #000 70%, transparent);
+}
+@keyframes bg-aparecer{ from{ opacity: 0; } }
+
+/* Pantallas medianas: los campeones quedan detrás de la tabla, más tenues */
+@media (max-width: 1500px){
+  .bg-fig{ opacity: .38; }
+}
+/* Sin lugar a los costados: queda solo el de arriba */
+@media (max-width: 1180px){
+  .bg-fig{ display: none; }
+}
+@media (max-width: 760px){
+  .bg-arriba{ height: 360px; opacity: .22; }
+}
