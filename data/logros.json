@@ -1,106 +1,12 @@
 {
  "version": 5,
- "inicio": "2026-12-01",
- "empezado": true,
- "partidas": 3,
- "firsts": {
-  "DIAMOND": {
-   "key": "mazorhae#las@la2",
-   "gameName": "Mazorhae",
-   "tagLine": "LAS",
-   "at": "2026-12-02T01:47:19.995Z",
-   "alInicio": true
-  }
- },
+ "inicio": "2026-12-02T01:55:00-03:00",
+ "empezado": false,
+ "partidas": 0,
+ "firsts": {},
+ "baseTier": {},
  "firstPenta": null,
- "records": {
-  "maraton": {
-   "players": [
-    {
-     "gameName": "JINETECROMADO",
-     "tagLine": "911"
-    }
-   ],
-   "seconds": 1926,
-   "win": true,
-   "at": "2026-12-01T06:04:51.126Z"
-  },
-  "speedrun": {
-   "players": [
-    {
-     "gameName": "JINETECROMADO",
-     "tagLine": "911"
-    }
-   ],
-   "seconds": 1739,
-   "at": "2026-12-01T11:05:07.843Z"
-  },
-  "picadora": {
-   "gameName": "JINETECROMADO",
-   "tagLine": "911",
-   "champion": "Hecarim",
-   "value": 26820,
-   "at": "2026-12-01T06:04:51.126Z"
-  },
-  "imparable": {
-   "gameName": "JINETECROMADO",
-   "tagLine": "911",
-   "champion": "Hecarim",
-   "value": 3,
-   "at": "2026-12-01T06:04:51.126Z"
-  },
-  "fbRapida": {
-   "gameName": "JINETECROMADO",
-   "tagLine": "911",
-   "champion": "Hecarim",
-   "seconds": 217,
-   "at": "2026-12-01T06:04:51.126Z"
-  }
- },
- "stats": {
-  "jinetecromado#911@la2": {
-   "gameName": "JINETECROMADO",
-   "tagLine": "911",
-   "games": 3,
-   "wins": 3,
-   "kills": 14,
-   "deaths": 24,
-   "assists": 18,
-   "pentas": 0,
-   "mvps": 0,
-   "firstBloods": 1,
-   "soloKills": 5,
-   "cs": 722,
-   "minutes": 91.71666666666667,
-   "vision": 68,
-   "aegis": 0,
-   "aegisWins": 0,
-   "turrets": 9,
-   "champs": {
-    "Trundle": 1,
-    "Tryndamere": 1,
-    "Hecarim": 1
-   },
-   "results": [
-    [
-     1796123107843,
-     1
-    ],
-    [
-     1796120583865,
-     1
-    ],
-    [
-     1796105091126,
-     1
-    ]
-   ]
-  }
- },
- "processed": [
-  "LA2_1641132828",
-  "LA2_1641133517",
-  "LA2_1641121913",
-  "LA2_1641119593"
- ]
+ "records": {},
+ "stats": {},
+ "processed": []
 }
