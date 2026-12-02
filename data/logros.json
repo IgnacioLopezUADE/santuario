@@ -1,10 +1,18 @@
 {
  "version": 5,
  "inicio": "2026-12-02T01:55:00-03:00",
- "empezado": false,
+ "empezado": true,
  "partidas": 0,
  "firsts": {},
- "baseTier": {},
+ "baseTier": {
+  "lolw#asd@la2": 5,
+  "mazorhae#las@la2": 6,
+  "princesa#mercy@la2": 3,
+  "jinetecromado#911@la2": 6,
+  "ort lonida#023@la2": 6,
+  "ronaldinio#las@la2": 5,
+  "ant1s3mit4666#skb@la2": 4
+ },
  "firstPenta": null,
  "records": {},
  "stats": {},
