@@ -340,7 +340,7 @@ const LOGRO_ICONS = {
   speedrun: 'spell/SummonerHaste.png',        // Fantasma
   mvp: 'item/3041.png',                       // Robaalmas de Mejai
   mejorKda: 'profileicon/3800.png',           // K/DA dorado
-  peorKda: 'profileicon/3799.png',            // K/DA
+  peorKda: 'item/3009.png',                   // Botas de Rapidez (para correr al enemigo)
   granjero: 'item/1083.png',                  // Sacrificar
   ojoHalcon: 'item/3363.png',                 // Alteración de Visión Lejana
 };
@@ -424,7 +424,7 @@ function renderLogros(l) {
   const rendimiento = [
     top(l.masMvps, 'El carry de la casa', 'Más MVPs', ico('mvp'), (v) => `${plural(v, 'partida', 'partidas')} como MVP`),
     kdaCard(l.mejorKda, 'Intocable', 'Mejor KDA', 'mejorKda'),
-    kdaCard(l.peorKda, 'Donador oficial de oro', 'Peor KDA', 'peorKda'),
+    kdaCard(l.peorKda, 'Inter', 'Peor KDA', 'peorKda'),
     avg(l.granjero, 'Granjero del año', 'Más súbditos por minuto', ico('granjero'), (x) => `De promedio en ${x.games} partidas`),
     avg(l.ojoHalcon, 'Ojo de halcón', 'Mejor puntaje de visión', ico('ojoHalcon'), (x) => `De promedio en ${x.games} partidas`),
   ];
