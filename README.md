@@ -1,6 +1,6 @@
 # Santuario
 
-Tabla del SoloQ challenge: elo, winrate, victorias y derrotas de cada cuenta, ordenadas de mayor a menor, y **quién está en partida ahora** (con campeón, cola y cronómetro).
+Tabla del SoloQ challenge: elo, winrate, victorias y derrotas de cada cuenta, ordenadas de mayor a menor, **quién está en partida ahora** (con campeón, cola y cronómetro) y el campeón más jugado de cada uno.
 
 Es una página estática en **GitHub Pages**: carga al instante, no se duerme y no necesita servidor ni base de datos.
 
@@ -59,7 +59,11 @@ Cada amigo que quiera administrar puede crear su propio token, si lo agregás co
 
 ## Íconos de elo
 
-Mirá `img/ranks/README.md` para bajar los emblemas oficiales. Mientras no estén, cada fila muestra una gema del color de su tier.
+Son los emblemas oficiales del juego. Para bajarlos (una sola vez): **Actions → "Bajar emblemas de elo" → Run workflow**. Los baja de CommunityDragon, los recorta, los achica y los guarda en `img/ranks/`.
+
+## Detalle de cada cuenta
+
+Tocando una fila se despliega qué campeón está jugando (si está en partida) y su campeón más jugado, que es el de más puntos de maestría. Por ahora los campeones se muestran con sus iniciales. Para usar fotos, cambiá `USE_CHAMPION_PHOTOS` a `true` al principio de `app.js`.
 
 ## Si usás dominio propio
 

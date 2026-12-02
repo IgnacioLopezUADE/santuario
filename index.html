@@ -3,121 +3,109 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Santuario · SoloQ challenge</title>
-<meta name="description" content="Tabla del SoloQ challenge entre amigos: elo, winrate y quién está jugando ahora." />
-<meta name="theme-color" content="#1F1A24" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c4 6 8 9 8 15a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4 0-4 0-7 2-11z' fill='%23FFB547'/%3E%3C/svg%3E" />
+<title>Santuario — Seguimiento de cuentas de LoL</title>
+<meta name="description" content="Tabla del SoloQ challenge: elo, winrate y quién está en partida." />
+<meta name="theme-color" content="#1A1326" />
+<link rel="icon" type="image/png" href="img/santuario.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="masthead">
-  <div class="brand">
-    <h1>Santuario</h1>
-    <p>SoloQ challenge entre amigos</p>
-  </div>
-  <div class="masthead-actions" id="topbarActions"></div>
-</header>
-
-<main>
-  <section class="altar" id="altar" aria-live="polite" aria-label="Jugando ahora">
-    <div class="altar-head">
-      <svg class="flame" viewBox="0 0 40 56" aria-hidden="true">
-        <defs>
-          <radialGradient id="fg" cx="50%" cy="72%" r="60%">
-            <stop offset="0" stop-color="#FFF1C9" />
-            <stop offset=".45" stop-color="#FFB547" />
-            <stop offset="1" stop-color="#F07A2A" />
-          </radialGradient>
-        </defs>
-        <path class="flame-body" d="M20 2c6 10 15 17 15 31a15 15 0 0 1-30 0c0-8 4-12 6-16 2 6 4 8 6 8 0-9-1-15 3-23z" fill="url(#fg)" />
-      </svg>
-      <div>
-        <h2 class="altar-title" id="altarTitle">Cargando…</h2>
-        <p class="altar-sub" id="altarSub"></p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <img src="img/santuario.gif" alt="" width="52" height="52" />
+      </div>
+      <div class="brand-text">
+        <h1>Santuario</h1>
+        <p>Seguimiento de cuentas de League of Legends</p>
       </div>
     </div>
-    <ul class="live-list" id="liveList"></ul>
-  </section>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </header>
 
-  <div class="admin-panel hidden" id="adminPanel"></div>
+  <main>
+    <section id="liveStrip" class="live-strip hidden" aria-live="polite"></section>
 
-  <section class="board-wrap" aria-labelledby="boardTitle">
-    <div class="board-head">
-      <h2 id="boardTitle">Tabla</h2>
-      <p class="updated" id="updated"></p>
+    <div id="adminPanel" class="admin-panel hidden"></div>
+
+    <section id="emptyState" class="empty-state hidden">
+      <img class="empty-glyph" src="img/santuario.gif" alt="" width="72" height="72" />
+      <h2>Todavía no hay cuentas</h2>
+      <p>Un administrador puede agregar la primera cuenta desde el botón "Agregar cuenta".</p>
+    </section>
+
+    <section id="accountsGrid" class="leaderboard" aria-live="polite"></section>
+    <p id="updated" class="updated"></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Santuario no está afiliado a Riot Games. League of Legends y Riot Games son marcas registradas de Riot Games, Inc. Datos obtenidos a través de la API oficial de Riot Games.</p>
+  </footer>
+
+  <!-- Modal: acceso administrador -->
+  <div id="loginModal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Acceso administrador</h2>
+      <form id="loginForm">
+        <p class="modal-text">Las cuentas se guardan en el repositorio de GitHub, así que para editarlas hace falta un token de GitHub con permiso de escritura sobre el repo. Queda guardado solo en este navegador.</p>
+        <label>Token de GitHub
+          <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required />
+        </label>
+        <p class="modal-hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear un token</a> fine-grained, solo para este repositorio, con permiso <b>Contents: Read and write</b>.</p>
+        <p id="loginError" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="loginModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="loginBtn">Entrar</button>
+        </div>
+      </form>
     </div>
-    <ol class="board" id="board"></ol>
-    <div class="empty hidden" id="emptyState">
-      <h3>Todavía no hay cuentas</h3>
-      <p>Entrá al modo administrador y agregá la primera con su Riot ID.</p>
+  </div>
+
+  <!-- Modal: agregar cuenta -->
+  <div id="addModal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <h2 id="addTitle">Agregar cuenta</h2>
+      <form id="searchForm">
+        <label>Riot ID
+          <input id="riotIdInput" placeholder="Nombre#TAG (ej: Faker#KR1)" autocomplete="off" spellcheck="false" required />
+        </label>
+        <label>Servidor
+          <select id="platformSelect">
+            <option value="la2" selected>Latinoamérica Sur (LAS)</option>
+            <option value="la1">Latinoamérica Norte (LAN)</option>
+            <option value="br1">Brasil (BR)</option>
+            <option value="na1">Norteamérica (NA)</option>
+            <option value="euw1">Europa Oeste (EUW)</option>
+            <option value="eun1">Europa Este (EUNE)</option>
+            <option value="tr1">Turquía (TR)</option>
+            <option value="ru">Rusia (RU)</option>
+            <option value="kr">Corea (KR)</option>
+            <option value="jp1">Japón (JP)</option>
+            <option value="oc1">Oceanía (OCE)</option>
+            <option value="ph2">Filipinas (PH)</option>
+            <option value="sg2">Singapur (SG)</option>
+            <option value="th2">Tailandia (TH)</option>
+            <option value="tw2">Taiwán (TW)</option>
+            <option value="vn2">Vietnam (VN)</option>
+          </select>
+        </label>
+        <p class="modal-hint">La cuenta aparece en el listado con la próxima actualización, en uno o dos minutos. Si el Riot ID no existe, se avisa arriba del listado.</p>
+        <p id="searchError" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="addModal">Cancelar</button>
+          <button type="submit" class="btn-primary" id="searchBtn">Agregar a la página</button>
+        </div>
+      </form>
     </div>
-  </section>
-</main>
+  </div>
 
-<footer class="site-footer">
-  <p>Santuario no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie involucrado oficialmente en la producción o gestión de sus propiedades. Riot Games y League of Legends son marcas registradas de Riot Games, Inc.</p>
-</footer>
+  <div id="toast" class="toast hidden" role="status"></div>
 
-<!-- Modo administrador -->
-<dialog id="loginModal" class="modal" aria-labelledby="loginTitle">
-  <form id="loginForm" method="dialog">
-    <h2 id="loginTitle">Modo administrador</h2>
-    <p class="modal-text">Las cuentas se guardan en este repositorio de GitHub, así que para editarlas hace falta un token de GitHub con permiso de escritura sobre el repo. Se guarda solo en este navegador.</p>
-    <label>Token de GitHub
-      <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required />
-    </label>
-    <p class="modal-hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear un token</a> de tipo fine-grained, solo para este repositorio, con permiso <b>Contents: Read and write</b>.</p>
-    <p id="loginError" class="form-error hidden"></p>
-    <div class="modal-actions">
-      <button type="button" class="btn btn-ghost" data-close="loginModal">Cancelar</button>
-      <button type="submit" class="btn btn-primary" id="loginBtn">Entrar</button>
-    </div>
-  </form>
-</dialog>
-
-<!-- Agregar cuenta -->
-<dialog id="addModal" class="modal" aria-labelledby="addTitle">
-  <form id="addForm" method="dialog">
-    <h2 id="addTitle">Agregar cuenta</h2>
-    <label>Riot ID
-      <input id="riotIdInput" placeholder="Nombre#TAG" autocomplete="off" spellcheck="false" required />
-    </label>
-    <label>Servidor
-      <select id="platformSelect">
-        <option value="la2" selected>Latinoamérica Sur (LAS)</option>
-        <option value="la1">Latinoamérica Norte (LAN)</option>
-        <option value="br1">Brasil (BR)</option>
-        <option value="na1">Norteamérica (NA)</option>
-        <option value="euw1">Europa Oeste (EUW)</option>
-        <option value="eun1">Europa Este (EUNE)</option>
-        <option value="tr1">Turquía (TR)</option>
-        <option value="ru">Rusia (RU)</option>
-        <option value="kr">Corea (KR)</option>
-        <option value="jp1">Japón (JP)</option>
-        <option value="oc1">Oceanía (OCE)</option>
-        <option value="ph2">Filipinas (PH)</option>
-        <option value="sg2">Singapur (SG)</option>
-        <option value="th2">Tailandia (TH)</option>
-        <option value="tw2">Taiwán (TW)</option>
-        <option value="vn2">Vietnam (VN)</option>
-      </select>
-    </label>
-    <p class="modal-hint">La cuenta aparece en la tabla cuando termina la próxima actualización, en uno o dos minutos. Si el Riot ID no existe, te avisa acá arriba.</p>
-    <p id="addError" class="form-error hidden"></p>
-    <div class="modal-actions">
-      <button type="button" class="btn btn-ghost" data-close="addModal">Cancelar</button>
-      <button type="submit" class="btn btn-primary" id="addBtn">Agregar cuenta</button>
-    </div>
-  </form>
-</dialog>
-
-<div id="toast" class="toast hidden" role="status"></div>
-
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

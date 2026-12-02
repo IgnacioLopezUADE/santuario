@@ -124,6 +124,23 @@ export async function lookup(acc, dd, fetchImpl = fetch) {
     if (e.status !== 404) console.warn(`  sin dato de partida para ${acc.gameName}: ${e.message}`);
   }
 
+  // Campeón más jugado: el de más puntos de maestría (Champion-Mastery-V4).
+  let topChampion = null;
+  try {
+    const [top] = await riot(`https://${platform}.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-puuid/${puuid}/top?count=1`, opts);
+    if (top) {
+      const champ = dd.champions[String(top.championId)];
+      topChampion = {
+        name: champ?.name || `Campeón ${top.championId}`,
+        iconUrl: champ?.iconUrl || null,
+        points: top.championPoints,
+        level: top.championLevel,
+      };
+    }
+  } catch (e) {
+    console.warn(`  sin maestría para ${acc.gameName}: ${e.message}`);
+  }
+
   return {
     puuid,
     gameName: account.gameName,
@@ -140,6 +157,7 @@ export async function lookup(acc, dd, fetchImpl = fetch) {
     wins,
     losses,
     winrate: total > 0 ? Math.round((wins / total) * 1000) / 10 : 0,
+    topChampion,
     live,
   };
 }

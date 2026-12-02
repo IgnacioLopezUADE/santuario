@@ -1,0 +1,33 @@
+name: Bajar emblemas de elo
+
+# Se corre a mano una vez (Actions → "Bajar emblemas de elo" → Run workflow).
+# Guarda los emblemas oficiales en img/ranks/ y los sube al repo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  emblemas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python scripts/emblemas.py img/ranks
+      - name: Subir al repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/ranks/*.png
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Agregar emblemas de elo oficiales"
+          git push
+          gh workflow run actualizar.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
