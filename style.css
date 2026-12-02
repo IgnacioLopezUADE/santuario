@@ -554,6 +554,7 @@ a{ color: var(--gold); }
 }
 .detail-value{ font-weight: 700; font-size: 15px; margin-top: 2px; }
 .detail-sub{ font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.card-details.is-single{ grid-template-columns: minmax(0, 420px); justify-content: center; }
 .detail-box.is-live{ border-color: rgba(255,95,180,.45); }
 .detail-box.is-live .detail-value{ color: var(--gold); }
 

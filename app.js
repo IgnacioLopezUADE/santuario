@@ -166,13 +166,7 @@ function detailsHTML(p) {
            <div class="detail-sub">${escapeHTML(p.live.queueLabel)}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></div>
          </div>
        </div>`
-    : `<div class="detail-box">
-         ${champThumb(null)}
-         <div>
-           <div class="detail-label">Jugando ahora</div>
-           <div class="detail-value">No está en partida</div>
-         </div>
-       </div>`;
+    : '';
   const top = p.topChampion
     ? `<div class="detail-box">
          ${champThumb(p.topChampion)}
@@ -190,7 +184,7 @@ function detailsHTML(p) {
            <div class="detail-sub">Aparece con la próxima actualización</div>
          </div>
        </div>`;
-  return `<div class="card-details">${live}${top}</div>`;
+  return `<div class="card-details ${p.live ? '' : 'is-single'}">${live}${top}</div>`;
 }
 
 function accountCardHTML(p, { removable = true, position = null } = {}) {
