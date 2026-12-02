@@ -385,6 +385,24 @@ function renderLogros(l) {
     empty: !mv,
   }));
 
+  const mpj = l.masPartidas;
+  cards.push(logroCard({
+    icon: '<span class="logro-glyph">#</span>',
+    label: 'Más partidas jugadas',
+    value: mpj ? names(mpj.players) : 'Nadie todavía',
+    detail: mpj ? `${mpj.value} ${mpj.value === 1 ? 'partida' : 'partidas'}` : '',
+    empty: !mpj,
+  }));
+
+  const uc = l.unCampeon;
+  cards.push(logroCard({
+    icon: `<span class="logro-glyph">${uc ? escapeHTML(initials(uc.champion)) : '?'}</span>`,
+    label: 'Más partidas con un campeón',
+    value: uc ? escapeHTML(uc.gameName) : 'Nadie todavía',
+    detail: uc ? `${uc.games} ${uc.games === 1 ? 'partida' : 'partidas'} con ${escapeHTML(uc.champion)}` : '',
+    empty: !uc,
+  }));
+
   const kdaCard = (k, label, glyph) => logroCard({
     icon: `<span class="logro-glyph">${glyph}</span>`,
     label,

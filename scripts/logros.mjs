@@ -17,6 +17,7 @@ const SOLO_QUEUE = 420;
 const MIN_GAMES_KDA = 5;
 const MAX_MATCHES_PER_RUN = 40;   // para no pasarnos del límite de la API
 const MAX_PROCESSED = 4000;
+const STATE_VERSION = 2; // 2: partidas por campeón
 
 const PLATFORM_TO_REGION = {
   na1: 'americas', br1: 'americas', la1: 'americas', la2: 'americas',
@@ -37,7 +38,7 @@ export function inicioMs(inicio) {
 }
 
 export function emptyState(inicio) {
-  return { inicio, empezado: false, partidas: 0, firsts: {}, firstPenta: null, stats: {}, processed: [] };
+  return { version: STATE_VERSION, inicio, empezado: false, partidas: 0, firsts: {}, firstPenta: null, stats: {}, processed: [] };
 }
 
 export async function updateLogros({ state, config, players, riot, champions = {}, now = Date.now(), log = console.log }) {
@@ -46,6 +47,10 @@ export async function updateLogros({ state, config, players, riot, champions = {
   if (!state || state.inicio !== inicio) {
     log(`Logros: arrancan de cero desde ${inicio}.`);
     state = emptyState(inicio);
+  }
+  if ((state.version || 1) < STATE_VERSION) {
+    log('Logros: formato nuevo, vuelvo a leer las partidas.');
+    state = { ...emptyState(inicio), empezado: state.empezado, firsts: state.firsts || {} };
   }
   const start = inicioMs(inicio);
   if (now < start) return { state, summary: summarize(state, false) };
@@ -129,6 +134,9 @@ export function applyMatch(state, match, byPuuid, champions = {}) {
     s.assists += x.assists || 0;
     s.pentas += x.pentaKills || 0;
     if (mvp && mvp.puuid === x.puuid) s.mvps += 1;
+    const champName = champions[String(x.championId)]?.name || x.championName || 'Desconocido';
+    s.champs ||= {};
+    s.champs[champName] = (s.champs[champName] || 0) + 1;
 
     if ((x.pentaKills || 0) > 0 && (!state.firstPenta || endMs < Date.parse(state.firstPenta.at))) {
       state.firstPenta = {
@@ -159,6 +167,13 @@ export function summarize(state, empezado) {
     }))
     .sort((a, b) => b.kda - a.kda);
 
+  let unCampeon = null;
+  for (const s of stats) {
+    for (const [champion, games] of Object.entries(s.champs || {})) {
+      if (!unCampeon || games > unCampeon.games) unCampeon = { ...who(s), champion, games };
+    }
+  }
+
   return {
     inicio: state.inicio,
     empezado,
@@ -166,6 +181,8 @@ export function summarize(state, empezado) {
     firstPenta: state.firstPenta ? { ...state.firstPenta, key: undefined } : null,
     masPentas: maxBy('pentas'),
     masMvps: maxBy('mvps'),
+    masPartidas: maxBy('games'),
+    unCampeon,
     mejorKda: withKda[0] || null,
     peorKda: withKda.length > 1 ? withKda[withKda.length - 1] : null,
     partidas: state.partidas || 0,
