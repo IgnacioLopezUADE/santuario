@@ -190,7 +190,7 @@ function rowHTML(p, position, isAdmin) {
   const wr = total ? Math.round((p.wins / total) * 1000) / 10 : 0;
   const sub = [platformLabel, p.level ? `nivel ${p.level}` : '', p.queueType === 'flex' ? 'ranked Flex' : '', p.stale ? 'sin actualizar' : ''].filter(Boolean).join(', ');
   return `
-    <div class="row ${position === 1 ? 'is-first' : ''} ${p.live ? 'is-live' : ''}" role="row" tabindex="0"
+    <div class="row ${position <= 3 ? `is-p${position}` : ''} ${p.live ? 'is-live' : ''}" role="row" tabindex="0"
          data-key="${escapeHTML(key)}" aria-expanded="${open}" aria-label="Puesto ${position}, ${escapeHTML(label)}. Ver detalle">
       <span class="pos" role="cell">${position}</span>
       <div class="player" role="cell">

@@ -202,7 +202,9 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
   text-align: center;
   color: var(--faint);
 }
-.row.is-first .pos{ color: var(--violet-soft); }
+.row.is-p1 .pos{ color: #E9C46A; }   /* oro */
+.row.is-p2 .pos{ color: #C7CDD6; }   /* plata */
+.row.is-p3 .pos{ color: #D2955E; }   /* bronce */
 
 .player{ display: flex; align-items: center; gap: 12px; min-width: 0; }
 .avatar{
