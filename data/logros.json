@@ -2,7 +2,7 @@
  "version": 5,
  "inicio": "2026-12-02T01:55:00-03:00",
  "empezado": true,
- "partidas": 0,
+ "partidas": 4,
  "firsts": {},
  "baseTier": {
   "lolw#asd@la2": 5,
@@ -15,7 +15,112 @@
   "haxpad#las@la2": 5
  },
  "firstPenta": null,
- "records": {},
- "stats": {},
- "processed": []
+ "records": {
+  "maraton": {
+   "players": [
+    {
+     "gameName": "JINETECROMADO",
+     "tagLine": "911"
+    }
+   ],
+   "seconds": 2089,
+   "win": false,
+   "at": "2026-12-02T10:33:31.991Z"
+  },
+  "picadora": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "champion": "Cho'Gath",
+   "value": 28319,
+   "at": "2026-12-02T15:23:18.708Z"
+  },
+  "imparable": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "champion": "Twitch",
+   "value": 3,
+   "at": "2026-12-02T14:16:34.432Z"
+  },
+  "fbRapida": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "champion": "Twitch",
+   "seconds": 65,
+   "at": "2026-12-02T14:16:34.432Z"
+  }
+ },
+ "stats": {
+  "lolw#asd@la2": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "games": 3,
+   "wins": 0,
+   "kills": 16,
+   "deaths": 30,
+   "assists": 6,
+   "pentas": 0,
+   "mvps": 0,
+   "firstBloods": 1,
+   "soloKills": 9,
+   "cs": 580,
+   "minutes": 83.18333333333334,
+   "vision": 51,
+   "aegis": 0,
+   "aegisWins": 0,
+   "turrets": 2,
+   "champs": {
+    "Cho'Gath": 1,
+    "Smolder": 1,
+    "Twitch": 1
+   },
+   "results": [
+    [
+     1796224998708,
+     0
+    ],
+    [
+     1796223174028,
+     0
+    ],
+    [
+     1796220994432,
+     0
+    ]
+   ]
+  },
+  "jinetecromado#911@la2": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "games": 1,
+   "wins": 0,
+   "kills": 1,
+   "deaths": 8,
+   "assists": 18,
+   "pentas": 0,
+   "mvps": 0,
+   "firstBloods": 0,
+   "soloKills": 0,
+   "cs": 28,
+   "minutes": 34.81666666666667,
+   "vision": 89,
+   "aegis": 1,
+   "aegisWins": 0,
+   "turrets": 0,
+   "champs": {
+    "Nautilus": 1
+   },
+   "results": [
+    [
+     1796207611991,
+     0
+    ]
+   ]
+  }
+ },
+ "processed": [
+  "LA2_1641360674",
+  "LA2_1641360165",
+  "LA2_1641356679",
+  "LA2_1641349341"
+ ]
 }
