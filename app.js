@@ -90,9 +90,9 @@ function initials(name) {
 }
 
 function champThumb(champ) {
-  if (!champ) return '<span class="champ-ph is-empty" aria-hidden="true">–</span>';
-  if (USE_CHAMPION_PHOTOS && champ.iconUrl) return `<img class="champ-ph" src="${escapeHTML(champ.iconUrl)}" alt="" width="44" height="44" />`;
-  return `<span class="champ-ph" aria-hidden="true">${escapeHTML(initials(champ.name))}</span>`;
+  if (!champ) return '<span class="champ is-empty" aria-hidden="true">–</span>';
+  if (USE_CHAMPION_PHOTOS && champ.iconUrl) return `<img class="champ" src="${escapeHTML(champ.iconUrl)}" alt="" width="40" height="40" />`;
+  return `<span class="champ" aria-hidden="true">${escapeHTML(initials(champ.name))}</span>`;
 }
 
 // ---------- modales (como en el diseño original) ----------
@@ -113,18 +113,18 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') document.querySelectorAll('.modal-overlay:not(.hidden)').forEach((m) => closeModal(m.id));
 });
 
-// ---------- topbar ----------
+// ---------- barra superior ----------
 function renderTopbar() {
   const el = $('topbarActions');
   if (state.token) {
     el.innerHTML = `
-      <span class="pill-badge">Modo administrador</span>
-      <button class="btn-primary" id="openAddBtn" type="button">Agregar cuenta</button>
-      <button class="btn-ghost" id="logoutBtn" type="button">Cerrar sesión</button>`;
+      <span class="admin-tag">Modo administrador</span>
+      <button class="btn btn-primary" id="openAddBtn" type="button">Agregar cuenta</button>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Salir</button>`;
     $('openAddBtn').addEventListener('click', () => openModal('addModal'));
     $('logoutBtn').addEventListener('click', logout);
   } else {
-    el.innerHTML = `<button class="btn-ghost" id="loginBtn2" type="button">Acceso administrador</button>`;
+    el.innerHTML = `<button class="btn btn-ghost" id="loginBtn2" type="button">Modo administrador</button>`;
     $('loginBtn2').addEventListener('click', () => openModal('loginModal'));
   }
 }
@@ -142,23 +142,18 @@ async function loadAccounts() {
 }
 
 // ---------- render ----------
-function tierClass(tier) {
-  return tier ? `tier-${tier.toLowerCase()}` : 'tier-unranked';
-}
-
 function rankSuffix(p) {
   if (!p.tier || APEX.includes(p.tier)) return '';
   return ` ${p.rank}`;
 }
 
 function liveLabel(live) {
-  const champ = live.champion?.name || 'un campeón';
-  return `${champ} en ${live.queueLabel}`;
+  return `${live.champion?.name || 'un campeón'} en ${live.queueLabel}`;
 }
 
 function detailsHTML(p) {
   const live = p.live
-    ? `<div class="detail-box is-live">
+    ? `<div class="detail-item is-live">
          ${champThumb(p.live.champion)}
          <div>
            <div class="detail-label">Jugando ahora</div>
@@ -168,7 +163,7 @@ function detailsHTML(p) {
        </div>`
     : '';
   const top = p.topChampion
-    ? `<div class="detail-box">
+    ? `<div class="detail-item">
          ${champThumb(p.topChampion)}
          <div>
            <div class="detail-label">Campeón más jugado</div>
@@ -176,70 +171,54 @@ function detailsHTML(p) {
            <div class="detail-sub">${Number(p.topChampion.points).toLocaleString('es-AR')} puntos de maestría, nivel ${p.topChampion.level}</div>
          </div>
        </div>`
-    : `<div class="detail-box">
+    : `<div class="detail-item">
          ${champThumb(null)}
          <div>
            <div class="detail-label">Campeón más jugado</div>
            <div class="detail-value">Sin datos todavía</div>
-           <div class="detail-sub">Aparece con la próxima actualización</div>
          </div>
        </div>`;
-  return `<div class="card-details ${p.live ? '' : 'is-single'}">${live}${top}</div>`;
+  return `<div class="detail" role="row">${live}${top}</div>`;
 }
 
-function accountCardHTML(p, { removable = true, position = null } = {}) {
+function rowHTML(p, position, isAdmin) {
   const label = `${p.gameName}#${p.tagLine}`;
   const key = keyOf(p);
   const open = state.open.has(key);
-  const podiumClass = position === 1 ? 'is-rank-1' : position === 2 ? 'is-rank-2' : position === 3 ? 'is-rank-3' : '';
   const platformLabel = PLATFORM_LABELS[p.platform] || p.platformLabel || p.platform;
-  const tierIcon = `img/ranks/${(p.tier || 'unranked').toLowerCase()}.png`;
+  const total = (p.wins || 0) + (p.losses || 0);
+  const wr = total ? Math.round((p.wins / total) * 1000) / 10 : 0;
+  const sub = [platformLabel, p.level ? `nivel ${p.level}` : '', p.queueType === 'flex' ? 'ranked Flex' : '', p.stale ? 'sin actualizar' : ''].filter(Boolean).join(', ');
   return `
-    <article class="account-card ${tierClass(p.tier)} ${p.live ? 'is-live' : ''}" data-key="${escapeHTML(key)}"
-             role="button" tabindex="0" aria-expanded="${open}" aria-label="${escapeHTML(label)}, ver detalle">
-      ${position !== null ? `<div class="rank-position ${podiumClass}">#${position}</div>` : ''}
-      <div class="card-top">
-        <div class="hex-icon-frame">
-          <img src="${escapeHTML(p.profileIconUrl)}" alt="" loading="lazy" />
-        </div>
-        <div class="card-identity">
-          <div class="card-name-row">
-            <div class="card-name">${escapeHTML(p.gameName)} <span class="tag">#${escapeHTML(p.tagLine)}</span></div>
-            ${p.live ? `<span class="live-pill" title="${escapeHTML(liveLabel(p.live))}"><span class="live-dot" aria-hidden="true"></span>En vivo</span>` : ''}
+    <div class="row ${position === 1 ? 'is-first' : ''} ${p.live ? 'is-live' : ''}" role="row" tabindex="0"
+         data-key="${escapeHTML(key)}" aria-expanded="${open}" aria-label="Puesto ${position}, ${escapeHTML(label)}. Ver detalle">
+      <span class="pos" role="cell">${position}</span>
+      <div class="player" role="cell">
+        <img class="avatar" src="${escapeHTML(p.profileIconUrl)}" alt="" width="42" height="42" loading="lazy" />
+        <div class="player-text">
+          <div class="name-line">
+            <span class="name">${escapeHTML(p.gameName)}<span class="tag">#${escapeHTML(p.tagLine)}</span></span>
+            ${p.live ? `<span class="live-pill" title="${escapeHTML(liveLabel(p.live))}"><span class="dot" aria-hidden="true"></span>En vivo</span>` : ''}
           </div>
-          <div class="card-meta">
-            <span>${escapeHTML(platformLabel)}</span>${p.level ? `<span>· Nivel ${p.level}</span>` : ''}${p.stale ? '<span>· sin actualizar</span>' : ''}
-          </div>
+          <div class="sub">${escapeHTML(sub)}</div>
         </div>
       </div>
-
-      <div class="tier-row">
-        <div class="tier-main">
-          <img class="tier-icon" src="${tierIcon}" alt="" onerror="this.style.visibility='hidden'" />
-          <span class="tier-label">${escapeHTML(p.tierLabel)}${rankSuffix(p)}</span>
-        </div>
-        ${p.tier ? `<span class="lp-value">${p.lp} LP${p.queueType === 'flex' ? ' · Flex' : ''}</span>` : ''}
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-box stat-wr">
-          <div class="stat-value">${p.winrate}%</div>
-          <div class="stat-label">WR</div>
-        </div>
-        <div class="stat-box stat-win">
-          <div class="stat-value">${p.wins}</div>
-          <div class="stat-label">Victorias</div>
-        </div>
-        <div class="stat-box stat-loss">
-          <div class="stat-value">${p.losses}</div>
-          <div class="stat-label">Derrotas</div>
+      <div class="elo" role="cell">
+        <img class="emblem" src="img/ranks/${(p.tier || 'unranked').toLowerCase()}.png" alt="" width="34" height="34" onerror="this.style.visibility='hidden'" />
+        <div class="elo-text">
+          <div class="tier">${escapeHTML(p.tierLabel)}${rankSuffix(p)}</div>
+          <div class="lp">${p.tier ? `${p.lp} LP` : 'sin partidas ranked'}</div>
         </div>
       </div>
-
-      ${removable ? `<button class="card-remove" type="button" title="Quitar cuenta" aria-label="Quitar a ${escapeHTML(label)}" data-remove="${escapeHTML(key)}" data-label="${escapeHTML(label)}">✕</button>` : ''}
-      <span class="card-chevron" aria-hidden="true">▾</span>
-      ${open ? detailsHTML(p) : ''}
-    </article>`;
+      <div class="wr" role="cell">
+        <span class="wr-num ${wr >= 52 ? 'is-good' : ''}">${total ? `${fmt(wr)}%` : '–'}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${wr}%"></span></span>
+      </div>
+      <div class="vd" role="cell"><span class="w">${p.wins}</span> <span class="l">/ ${p.losses}</span></div>
+      <span class="chev" aria-hidden="true">▾</span>
+      ${isAdmin ? `<button class="remove" type="button" title="Quitar a ${escapeHTML(label)}" aria-label="Quitar a ${escapeHTML(label)}" data-remove="${escapeHTML(key)}" data-label="${escapeHTML(label)}">✕</button>` : ''}
+    </div>
+    ${open ? detailsHTML(p) : ''}`;
 }
 
 function render() {
@@ -247,21 +226,22 @@ function render() {
   if (!d) return;
   const players = [...(d.players || [])].sort((a, b) => eloScore(b) - eloScore(a));
   const grid = $('accountsGrid');
+  const isAdmin = !!state.token;
 
+  document.querySelector('.board').classList.toggle('is-admin', isAdmin);
   $('emptyState').classList.toggle('hidden', players.length > 0 || !d.generatedAt);
-  grid.innerHTML = players.map((p, i) => accountCardHTML(p, { removable: !!state.token, position: i + 1 })).join('');
+  grid.innerHTML = players.map((p, i) => rowHTML(p, i + 1, isAdmin)).join('');
 
-  grid.querySelectorAll('.account-card').forEach((card) => {
-    const toggle = (e) => {
-      if (e.target.closest('.card-remove, .card-details')) return;
-      const k = card.dataset.key;
+  grid.querySelectorAll('.row').forEach((row) => {
+    const toggle = () => {
+      const k = row.dataset.key;
       state.open.has(k) ? state.open.delete(k) : state.open.add(k);
       render();
-      grid.querySelector(`.account-card[data-key="${CSS.escape(k)}"]`)?.focus();
+      grid.querySelector(`.row[data-key="${CSS.escape(k)}"]`)?.focus();
     };
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); toggle(e); }
+    row.addEventListener('click', (e) => { if (!e.target.closest('.remove')) toggle(); });
+    row.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === row) { e.preventDefault(); toggle(); }
     });
   });
   grid.querySelectorAll('[data-remove]').forEach((btn) => {
@@ -278,15 +258,15 @@ function renderLiveStrip(players) {
   const live = players.filter((p) => p.live);
   const el = $('liveStrip');
   el.classList.toggle('hidden', live.length === 0);
-  el.innerHTML = live.length
-    ? `<strong><span class="live-dot" aria-hidden="true"></span>En partida ahora</strong>
-       ${live.map((p) => `<span class="who-live">${escapeHTML(p.gameName)} <span>con ${escapeHTML(liveLabel(p.live))}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></span></span>`).join('')}`
-    : '';
+  el.innerHTML = live.map((p) => `
+    <span class="live-item"><span class="dot" aria-hidden="true"></span><b>${escapeHTML(p.gameName)}</b>
+      <span>${escapeHTML(liveLabel(p.live))}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></span>
+    </span>`).join('');
 }
 
 function renderUpdated() {
   const d = state.data;
-  $('updated').textContent = d?.generatedAt ? `Actualizado ${ago(d.generatedAt)}. Tocá una cuenta para ver qué está jugando y su campeón más jugado.` : '';
+  $('updated').textContent = d?.generatedAt ? `SoloQ challenge entre amigos. Actualizado ${ago(d.generatedAt)}.` : '';
 }
 
 function renderAdminPanel() {
@@ -299,7 +279,7 @@ function renderAdminPanel() {
   if (d.notice) items.push(`<div class="notice is-error"><span><strong>Atención:</strong> ${escapeHTML(d.notice)}</span></div>`);
   for (const e of d.errors || []) {
     items.push(`<div class="notice is-error"><span><strong>${escapeHTML(e.gameName)}#${escapeHTML(e.tagLine)}:</strong> ${escapeHTML(e.message)}</span>
-      <button class="btn-ghost" type="button" data-remove="${escapeHTML(keyOf(e))}" data-label="${escapeHTML(e.gameName + '#' + e.tagLine)}">Quitar</button></div>`);
+      <button class="btn btn-ghost" type="button" data-remove="${escapeHTML(keyOf(e))}" data-label="${escapeHTML(e.gameName + '#' + e.tagLine)}">Quitar</button></div>`);
   }
   for (const a of state.accounts || []) {
     const k = keyOf(a);
@@ -328,16 +308,19 @@ function names(list) {
 const fmt = (n, d = 1) => Number(n).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function logroCard({ icon, name, label, value, detail, empty }) {
+  const isImg = String(icon || '').startsWith('<img');
   return `
-    <article class="logro ${empty ? 'is-empty' : ''}">
-      <div class="logro-icon" aria-hidden="true">${icon}</div>
-      <div class="logro-body">
+    <div class="logro ${empty ? 'is-empty' : ''}">
+      <div class="logro-icon" aria-hidden="true">${isImg ? icon : '<span class="logro-mark"></span>'}</div>
+      <div class="logro-what">
         <div class="logro-name">${name}</div>
         <div class="logro-label">${label}</div>
-        <div class="logro-value">${value}</div>
+      </div>
+      <div class="logro-who">
+        <div class="logro-holder">${value}</div>
         ${detail ? `<div class="logro-detail">${detail}</div>` : ''}
       </div>
-    </article>`;
+    </div>`;
 }
 
 const dur = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -348,7 +331,7 @@ function renderLogros(l) {
   if (!l) { section.classList.add('hidden'); return; }
   section.classList.remove('hidden');
   $('logrosIntro').textContent = l.empezado
-    ? `Desde el ${fecha(l.inicio + 'T12:00:00-03:00', true)}, en partidas de Solo/Duo.`
+    ? `Partidas de Solo/Duo desde el ${fecha(l.inicio + 'T12:00:00-03:00', true)}.`
     : `El challenge arranca el ${fecha(l.inicio + 'T12:00:00-03:00', true)}. Desde ese día se empiezan a contar los logros.`;
 
   const glyph = (g) => `<span class="logro-glyph">${g}</span>`;
@@ -417,7 +400,7 @@ function renderLogros(l) {
     avg(l.ojoHalcon, 'Ojo de halcón', 'Mejor puntaje de visión', glyph('◉'), (x) => `De promedio en ${x.games} partidas`),
   ];
 
-  const group = (title, cards) => `<h3 class="logros-group">${title}</h3><div class="logros-grid">${cards.join('')}</div>`;
+  const group = (title, cards) => `<section class="logro-group"><h3>${title}</h3>${cards.join('')}</section>`;
   $('logrosGrid').innerHTML =
     group('La escalada', escalada) +
     group('Hazañas', hazanas) +

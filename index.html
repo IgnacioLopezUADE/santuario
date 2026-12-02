@@ -3,83 +3,91 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Santuario — Seguimiento de cuentas de LoL</title>
-<meta name="description" content="Tabla del SoloQ challenge: elo, winrate y quién está en partida." />
-<meta name="theme-color" content="#1A1326" />
+<title>Santuario · Tabla de clasificación</title>
+<meta name="description" content="Tabla de clasificación y logros del SoloQ challenge del Santuario." />
+<meta name="theme-color" content="#0F0D13" />
 <link rel="icon" type="image/png" href="img/santuario.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <img src="img/santuario.gif" alt="" width="52" height="52" />
-      </div>
-      <div class="brand-text">
-        <h1>Santuario</h1>
-        <p>Seguimiento de cuentas de League of Legends</p>
-      </div>
-    </div>
-    <div class="topbar-actions" id="topbarActions"></div>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="brand" href="./">
+      <img src="img/santuario.gif" alt="" width="36" height="36" />
+      <span>Santuario</span>
+    </a>
+    <div class="bar-actions" id="topbarActions"></div>
   </header>
 
   <main>
-    <section id="liveStrip" class="live-strip hidden" aria-live="polite"></section>
+    <section class="section" aria-labelledby="boardTitle">
+      <h1 id="boardTitle" class="section-title">Tabla de clasificación</h1>
+      <p id="updated" class="section-sub"></p>
 
-    <div id="adminPanel" class="admin-panel hidden"></div>
+      <div id="liveStrip" class="live hidden" aria-live="polite"></div>
+      <div id="adminPanel" class="admin-panel hidden"></div>
 
-    <section id="emptyState" class="empty-state hidden">
-      <img class="empty-glyph" src="img/santuario.gif" alt="" width="72" height="72" />
-      <h2>Todavía no hay cuentas</h2>
-      <p>Un administrador puede agregar la primera cuenta desde el botón "Agregar cuenta".</p>
+      <div class="board" role="table" aria-label="Tabla de clasificación">
+        <div class="board-head" role="row">
+          <span role="columnheader" class="c-pos">#</span>
+          <span role="columnheader">Jugador</span>
+          <span role="columnheader">Elo</span>
+          <span role="columnheader">Winrate</span>
+          <span role="columnheader" class="c-vd">V / D</span>
+          <span aria-hidden="true"></span>
+        </div>
+        <div id="accountsGrid" role="rowgroup"></div>
+        <div id="emptyState" class="empty hidden">
+          <p>Todavía no hay cuentas. Entrá al modo administrador y agregá la primera.</p>
+        </div>
+      </div>
+      <p class="board-hint">Tocá una fila para ver qué está jugando y su campeón más jugado.</p>
     </section>
 
-    <section id="accountsGrid" class="leaderboard" aria-live="polite"></section>
-    <p id="updated" class="updated"></p>
-
-    <section id="logros" class="logros hidden" aria-labelledby="logrosTitle">
-      <h2 id="logrosTitle">Logros</h2>
-      <p id="logrosIntro" class="logros-intro"></p>
-      <div id="logrosGrid"></div>
+    <section id="logros" class="section hidden" aria-labelledby="logrosTitle">
+      <h2 id="logrosTitle" class="section-title">Logros</h2>
+      <p id="logrosIntro" class="section-sub"></p>
+      <div id="logrosGrid" class="logros"></div>
       <p id="logrosNota" class="logros-nota"></p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Santuario no está afiliado a Riot Games. League of Legends y Riot Games son marcas registradas de Riot Games, Inc. Datos obtenidos a través de la API oficial de Riot Games.</p>
+  <footer class="footer">
+    <p>Santuario no está afiliado a Riot Games. League of Legends y Riot Games son marcas registradas de Riot Games, Inc. Datos de la API oficial de Riot Games.</p>
   </footer>
 
-  <!-- Modal: acceso administrador -->
+  <!-- Modo administrador -->
   <div id="loginModal" class="modal-overlay hidden">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-      <h2 id="loginTitle">Acceso administrador</h2>
+      <h2 id="loginTitle">Modo administrador</h2>
       <form id="loginForm">
-        <p class="modal-text">Las cuentas se guardan en el repositorio de GitHub, así que para editarlas hace falta un token de GitHub con permiso de escritura sobre el repo. Queda guardado solo en este navegador.</p>
+        <p class="modal-text">Las cuentas se guardan en el repositorio de GitHub. Para editarlas hace falta un token de GitHub con permiso de escritura sobre el repo. Queda guardado solo en este navegador.</p>
         <label>Token de GitHub
           <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required />
         </label>
-        <p class="modal-hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear un token</a> fine-grained, solo para este repositorio, con permiso <b>Contents: Read and write</b>.</p>
+        <p class="modal-hint"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear un token</a> fine-grained, solo para este repositorio, con permiso Contents: Read and write.</p>
         <p id="loginError" class="form-error hidden"></p>
         <div class="modal-actions">
-          <button type="button" class="btn-ghost" data-close="loginModal">Cancelar</button>
-          <button type="submit" class="btn-primary" id="loginBtn">Entrar</button>
+          <button type="button" class="btn btn-ghost" data-close="loginModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="loginBtn">Entrar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: agregar cuenta -->
+  <!-- Agregar cuenta -->
   <div id="addModal" class="modal-overlay hidden">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
       <h2 id="addTitle">Agregar cuenta</h2>
       <form id="searchForm">
         <label>Riot ID
-          <input id="riotIdInput" placeholder="Nombre#TAG (ej: Faker#KR1)" autocomplete="off" spellcheck="false" required />
+          <input id="riotIdInput" placeholder="Nombre#TAG" autocomplete="off" spellcheck="false" required />
         </label>
         <label>Servidor
           <select id="platformSelect">
@@ -101,11 +109,11 @@
             <option value="vn2">Vietnam (VN)</option>
           </select>
         </label>
-        <p class="modal-hint">La cuenta aparece en el listado con la próxima actualización, en uno o dos minutos. Si el Riot ID no existe, se avisa arriba del listado.</p>
+        <p class="modal-hint">Aparece en la tabla con la próxima actualización, en uno o dos minutos. Si el Riot ID no existe, se avisa arriba de la tabla.</p>
         <p id="searchError" class="form-error hidden"></p>
         <div class="modal-actions">
-          <button type="button" class="btn-ghost" data-close="addModal">Cancelar</button>
-          <button type="submit" class="btn-primary" id="searchBtn">Agregar a la página</button>
+          <button type="button" class="btn btn-ghost" data-close="addModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="searchBtn">Agregar cuenta</button>
         </div>
       </form>
     </div>
