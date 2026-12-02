@@ -60,7 +60,7 @@ body::before{
   background:
     linear-gradient(180deg, rgba(15,13,19,.80) 0%, rgba(15,13,19,.86) 45%, rgba(15,13,19,.94) 100%),
     linear-gradient(135deg, rgba(91,52,190,.30), rgba(35,26,58,.10) 60%),
-    url('img/fondo-puerto.jpg') center / cover no-repeat;
+    url('img/fondo-grieta.jpg') center / cover no-repeat;
   pointer-events: none;
 }
 body{ background: var(--bg); }
