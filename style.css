@@ -365,21 +365,6 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
 .logro-emblem{ width: 40px; height: 40px; object-fit: contain; }
 .logro.is-empty .logro-art{ filter: grayscale(1) brightness(.75); opacity: .45; }
 .logro.is-empty .logro-emblem{ filter: grayscale(1); opacity: .3; }
-/* insignia propia para los LP (no hay un ícono del juego para esto) */
-.lp-badge{
-  width: 40px; height: 40px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, #3B2A66, #1E1630);
-  border: 1px solid #4A3780;
-  color: var(--violet-soft);
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: -.02em;
-}
-.logro.is-empty .lp-badge{ background: var(--panel-2); border-color: var(--line); color: var(--faint); }
 .logro-mark{
   width: 8px; height: 8px;
   border-radius: 2px;

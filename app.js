@@ -324,6 +324,8 @@ function logroCard({ icon, name, label, value, detail, empty }) {
 
 // Imagen de cada logro: assets oficiales del juego servidos por Data Dragon
 const LOGRO_ICONS = {
+  escudoValor: 'item/3105.png',               // Égida de la Legión
+  dobleONada: 'item/3400.png',                // Tu parte (monedas)
   enLlamas: 'spell/SummonerDot.png',          // Ignición
   mufa: 'spell/SummonerExhaust.png',          // Extenuación
   pentagrama: 'profileicon/666.png',          // Pentakill (la banda)
@@ -385,10 +387,8 @@ function renderLogros(l) {
       ? logroCard({ icon, name: TIER_LOGRO[tier], label: `Primero en ${TIER_NAMES[tier]}`, value: escapeHTML(f.gameName), detail: f.alInicio ? 'Ya estaba al empezar el challenge' : `El ${fecha(f.at)}` })
       : nadie(TIER_LOGRO[tier], `Primero en ${TIER_NAMES[tier]}`, icon));
   }
-  const esc = l.escalador;
-  escalada.push(esc
-    ? logroCard({ icon: '<span class="lp-badge">LP</span>', name: 'Escalador', label: 'Más LP ganados', value: `${escapeHTML(esc.gameName)} <span class="logro-num">+${esc.value}</span>`, detail: `De ${escapeHTML(esc.from)} a ${escapeHTML(esc.to)}` })
-    : nadie('Escalador', 'Más LP ganados', '<span class="lp-badge">LP</span>'));
+  escalada.push(top(l.escudoValor, 'Escudo de valor', 'Más partidas con Aegis of Valor', ico('escudoValor'), (v) => `Le tocó Aegis ${plural(v, 'vez', 'veces')}`));
+  escalada.push(top(l.dobleONada, 'Doble o nada', 'Más victorias con Aegis (LP doble)', ico('dobleONada'), (v) => plural(v, 'victoria con LP doble', 'victorias con LP doble')));
   escalada.push(top(l.enLlamas, 'En llamas', 'Racha de victorias más larga', ico('enLlamas'), (v) => plural(v, 'victoria seguida', 'victorias seguidas')));
   escalada.push(top(l.mufa, 'Mufa', 'Racha de derrotas más larga', ico('mufa'), (v) => plural(v, 'derrota seguida', 'derrotas seguidas')));
 
@@ -435,7 +435,7 @@ function renderLogros(l) {
     group('Hazañas', hazanas) +
     group('Constancia', constancia) +
     group('Rendimiento', rendimiento);
-  $('logrosNota').textContent = `MVP: el de mejor KDA del equipo ganador (Riot no da este dato, lo calculamos nosotros). KDA: (kills + asistencias) / muertes. KDA, súbditos y visión piden un mínimo de ${l.minPartidasKda} partidas. Escalador: LP ganados desde que la cuenta aparece rankeada en el challenge, cada división vale 100 LP. No cuentan los remakes.`;
+  $('logrosNota').textContent = `MVP: el de mejor KDA del equipo ganador (Riot no da este dato, lo calculamos nosotros). KDA: (kills + asistencias) / muertes. KDA, súbditos y visión piden un mínimo de ${l.minPartidasKda} partidas. Aegis: partidas en las que te tocó autofill (Riot no avisa los Aegis que da en tu rol principal). No cuentan los remakes.`;
 }
 
 // cronómetros en vivo

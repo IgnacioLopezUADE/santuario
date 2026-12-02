@@ -67,7 +67,7 @@ Tocando una fila se despliega qué campeón está jugando (si está en partida) 
 
 ## Logros
 
-Debajo de la tabla, en cuatro grupos: **La escalada** (primeros en Diamante, Maestro, Gran Maestro y Retador; más LP ganados; rachas de victorias y derrotas), **Hazañas** (primera pentakill, más pentakills, racha de kills más larga, más daño en una partida, más first bloods, first blood más rápida, más solo kills), **Constancia** (más partidas, más partidas con un campeón, más campeones distintos, partida más larga, victoria más rápida) y **Rendimiento** (más MVPs, mejor y peor KDA, más súbditos por minuto, mejor visión).
+Debajo de la tabla, en cuatro grupos: **La escalada** (primeros en Diamante, Maestro, Gran Maestro y Retador; más partidas con Aegis of Valor y más victorias con Aegis; rachas de victorias y derrotas), **Hazañas** (primera pentakill, más pentakills, racha de kills más larga, más daño en una partida, más first bloods, first blood más rápida, más solo kills), **Constancia** (más partidas, más partidas con un campeón, más campeones distintos, partida más larga, victoria más rápida) y **Rendimiento** (más MVPs, mejor y peor KDA, más súbditos por minuto, mejor visión).
 
 - Cuentan las partidas de Solo/Duo desde la fecha `"inicio"` de `data/challenge.json`. **Si cambiás la fecha, los logros arrancan de cero.**
 - `"reinicio"`: el día que empieza la temporada. Ese día los logros se borran solos y empiezan a contar desde cero (puesto en el 7 de enero de 2027; si Riot confirma otra fecha, cambiala ahí).

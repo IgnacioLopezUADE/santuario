@@ -6,15 +6,15 @@
 // sin remakes (menos de 5 minutos).
 // - Primero en Diamante / Maestro / Gran Maestro / Retador: primera actualización en la que
 //   alguien aparece en ese tier o más arriba. Queda para siempre aunque después baje.
-// - Escalador: LP ganados desde la primera vez que se vio la cuenta rankeada en el challenge
-//   (los cambios de división y tier cuentan como 100 LP cada división).
+// - Aegis of Valor: Riot no lo informa directo, pero cada partida dice si al jugador le tocó
+//   autofill (selectedRolePreferences = "<rol>.AUTOFILL...."), que es cuando se activa el Aegis.
+//   Desde el parche 26.15, una victoria con Aegis da LP doble.
 // - MVP: la API de Riot no lo da. Es MVP quien tiene el mejor KDA del equipo ganador
 //   (desempate: más kills, después más daño a campeones).
 // - Kill más tempranera: se lee la línea de tiempo de la partida (Match-V5 timeline),
 //   solo en partidas donde alguien del challenge hizo la first blood.
 
 const TIER_ORDER = ['IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
-const TIER_LABELS = { IRON: 'Hierro', BRONZE: 'Bronce', SILVER: 'Plata', GOLD: 'Oro', PLATINUM: 'Platino', EMERALD: 'Esmeralda', DIAMOND: 'Diamante', MASTER: 'Maestro', GRANDMASTER: 'Gran Maestro', CHALLENGER: 'Retador' };
 const RANK_VALUE = { IV: 0, III: 1, II: 2, I: 3 };
 const APEX = ['MASTER', 'GRANDMASTER', 'CHALLENGER'];
 export const FIRST_TIERS = ['DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
@@ -22,7 +22,7 @@ const SOLO_QUEUE = 420;
 const MIN_GAMES = 5;               // mínimo de partidas para promedios (KDA, CS/min, visión)
 const MAX_MATCHES_PER_RUN = 40;    // para no pasarnos del límite de la API
 const MAX_PROCESSED = 4000;
-const STATE_VERSION = 3;           // 3: rachas, récords por partida, promedios, escalador
+const STATE_VERSION = 4;           // 4: Aegis of Valor (partidas con autofill)
 
 const PLATFORM_TO_REGION = {
   na1: 'americas', br1: 'americas', la1: 'americas', la2: 'americas',
@@ -37,14 +37,6 @@ const eloScore = (p) => tierIndex(p.tier) * 1_000_000 + (APEX.includes(p.tier) ?
 const kdaOf = (k, d, a) => (k + a) / Math.max(1, d);
 const round2 = (n) => Math.round(n * 100) / 100;
 
-// LP "absolutos": cada división vale 100 LP; Maestro arranca después de Diamante I.
-export function lpScore(p) {
-  if (!p?.tier || p.queueType !== 'solo') return null;
-  if (APEX.includes(p.tier)) return 7 * 400 + (p.lp || 0);
-  return tierIndex(p.tier) * 400 + (RANK_VALUE[p.rank] ?? 0) * 100 + (p.lp || 0);
-}
-const rankLabel = (p) => `${TIER_LABELS[p.tier] || p.tier}${APEX.includes(p.tier) ? '' : ' ' + p.rank} ${p.lp} LP`;
-
 // "2027-01-07" -> medianoche en Argentina
 export function inicioMs(inicio) {
   return Date.parse(`${inicio}T00:00:00-03:00`);
@@ -53,7 +45,7 @@ export function inicioMs(inicio) {
 export function emptyState(inicio) {
   return {
     version: STATE_VERSION, inicio, empezado: false, partidas: 0,
-    firsts: {}, ladder: {}, firstPenta: null, records: {}, stats: {}, processed: [],
+    firsts: {}, firstPenta: null, records: {}, stats: {}, processed: [],
   };
 }
 
@@ -61,7 +53,7 @@ function newStats(player) {
   return {
     gameName: player.gameName, tagLine: player.tagLine,
     games: 0, wins: 0, kills: 0, deaths: 0, assists: 0, pentas: 0, mvps: 0,
-    firstBloods: 0, soloKills: 0, cs: 0, minutes: 0, vision: 0,
+    firstBloods: 0, soloKills: 0, cs: 0, minutes: 0, vision: 0, aegis: 0, aegisWins: 0,
     champs: {}, results: [], // results: [finDePartidaMs, 1 = victoria | 0 = derrota]
   };
 }
@@ -75,7 +67,7 @@ export async function updateLogros({ state, config, players, riot, champions = {
   }
   if ((state.version || 1) < STATE_VERSION) {
     log('Logros: formato nuevo, vuelvo a leer las partidas.');
-    state = { ...emptyState(inicio), empezado: state.empezado, firsts: state.firsts || {}, ladder: state.ladder || {} };
+    state = { ...emptyState(inicio), empezado: state.empezado, firsts: state.firsts || {} };
   }
   const start = inicioMs(inicio);
   if (now < start) return { state, summary: summarize(state, false) };
@@ -95,19 +87,7 @@ export async function updateLogros({ state, config, players, riot, champions = {
   }
   state.empezado = true;
 
-  // 2) Escalador: LP de la primera vez que se lo vio rankeado y LP actuales
-  for (const p of active) {
-    const score = lpScore(p);
-    if (score === null) continue;
-    const k = keyOf(p);
-    const entry = (state.ladder[k] ||= { gameName: p.gameName, tagLine: p.tagLine, base: score, baseLabel: rankLabel(p) });
-    entry.gameName = p.gameName;
-    entry.tagLine = p.tagLine;
-    entry.now = score;
-    entry.nowLabel = rankLabel(p);
-  }
-
-  // 3) Partidas nuevas de Solo/Duo
+  // 2) Partidas nuevas de Solo/Duo
   const byPuuid = new Map(active.map((p) => [p.puuid, p]));
   const processed = new Set(state.processed);
   const pending = new Map(); // matchId -> region
@@ -211,6 +191,10 @@ export function applyMatch(state, match, byPuuid, champions = {}) {
     s.minutes += minutes;
     s.vision += x.visionScore || 0;
     if (mvp && mvp.puuid === x.puuid) s.mvps += 1;
+    if (String(x.selectedRolePreferences || '').split('.')[1] === 'AUTOFILL') {
+      s.aegis = (s.aegis || 0) + 1;
+      if (x.win) s.aegisWins = (s.aegisWins || 0) + 1;
+    }
     const champ = champOf(x);
     s.champs[champ] = (s.champs[champ] || 0) + 1;
     s.results.push([endMs, x.win ? 1 : 0]);
@@ -275,10 +259,6 @@ export function summarize(state, empezado) {
   }
 
   const st = stats.map((s) => ({ ...who(s), ...streaks(s.results || []) }));
-  const ladder = Object.values(state.ladder || {})
-    .filter((l) => typeof l.now === 'number')
-    .map((l) => ({ gameName: l.gameName, tagLine: l.tagLine, value: l.now - l.base, from: l.baseLabel, to: l.nowLabel }))
-    .sort((a, b) => b.value - a.value);
   const clean = (o) => (o ? { ...o, key: undefined } : null);
   const r = state.records || {};
 
@@ -286,7 +266,8 @@ export function summarize(state, empezado) {
     inicio: state.inicio,
     empezado,
     firsts: Object.fromEntries(FIRST_TIERS.map((t) => [t, clean(state.firsts?.[t])])),
-    escalador: ladder[0]?.value > 0 ? ladder[0] : null,
+    escudoValor: maxBy('aegis'),
+    dobleONada: maxBy('aegisWins'),
     enLlamas: maxOf(st, (s) => s.win),
     mufa: maxOf(st, (s) => s.loss),
     firstPenta: clean(state.firstPenta),
