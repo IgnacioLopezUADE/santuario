@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "inicio": "2026-12-01",
  "empezado": true,
  "partidas": 3,
@@ -12,7 +12,101 @@
    "alInicio": true
   }
  },
+ "ladder": {
+  "lolw#asd@la2": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "base": 2227,
+   "baseLabel": "Esmeralda II 27 LP",
+   "now": 2227,
+   "nowLabel": "Esmeralda II 27 LP"
+  },
+  "mazorhae#las@la2": {
+   "gameName": "Mazorhae",
+   "tagLine": "LAS",
+   "base": 2675,
+   "baseLabel": "Diamante II 75 LP",
+   "now": 2675,
+   "nowLabel": "Diamante II 75 LP"
+  },
+  "princesa#mercy@la2": {
+   "gameName": "princesa",
+   "tagLine": "mercy",
+   "base": 1230,
+   "baseLabel": "Oro IV 30 LP",
+   "now": 1230,
+   "nowLabel": "Oro IV 30 LP"
+  },
+  "jinetecromado#911@la2": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "base": 2616,
+   "baseLabel": "Diamante II 16 LP",
+   "now": 2616,
+   "nowLabel": "Diamante II 16 LP"
+  },
+  "ort lonida#023@la2": {
+   "gameName": "ORT Lonida",
+   "tagLine": "023",
+   "base": 2675,
+   "baseLabel": "Diamante II 75 LP",
+   "now": 2675,
+   "nowLabel": "Diamante II 75 LP"
+  },
+  "ronaldinio#las@la2": {
+   "gameName": "RONALDINIO",
+   "tagLine": "LAS",
+   "base": 2280,
+   "baseLabel": "Esmeralda II 80 LP",
+   "now": 2280,
+   "nowLabel": "Esmeralda II 80 LP"
+  }
+ },
  "firstPenta": null,
+ "records": {
+  "maraton": {
+   "players": [
+    {
+     "gameName": "JINETECROMADO",
+     "tagLine": "911"
+    }
+   ],
+   "seconds": 1926,
+   "win": true,
+   "at": "2026-12-01T06:04:51.126Z"
+  },
+  "speedrun": {
+   "players": [
+    {
+     "gameName": "JINETECROMADO",
+     "tagLine": "911"
+    }
+   ],
+   "seconds": 1739,
+   "at": "2026-12-01T11:05:07.843Z"
+  },
+  "picadora": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "champion": "Hecarim",
+   "value": 26820,
+   "at": "2026-12-01T06:04:51.126Z"
+  },
+  "imparable": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "champion": "Hecarim",
+   "value": 3,
+   "at": "2026-12-01T06:04:51.126Z"
+  },
+  "fbRapida": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "champion": "Hecarim",
+   "seconds": 217,
+   "at": "2026-12-01T06:04:51.126Z"
+  }
+ },
  "stats": {
   "jinetecromado#911@la2": {
    "gameName": "JINETECROMADO",
@@ -24,11 +118,30 @@
    "assists": 18,
    "pentas": 0,
    "mvps": 0,
+   "firstBloods": 1,
+   "soloKills": 5,
+   "cs": 722,
+   "minutes": 91.71666666666667,
+   "vision": 68,
    "champs": {
     "Trundle": 1,
     "Tryndamere": 1,
     "Hecarim": 1
-   }
+   },
+   "results": [
+    [
+     1796123107843,
+     1
+    ],
+    [
+     1796120583865,
+     1
+    ],
+    [
+     1796105091126,
+     1
+    ]
+   ]
   }
  },
  "processed": [
