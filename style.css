@@ -619,7 +619,7 @@ a{ color: var(--gold); }
 .logros-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .logro{
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   padding: 14px 16px;
   min-width: 0;
@@ -651,7 +651,16 @@ a{ color: var(--gold); }
 }
 .logro.is-empty .logro-glyph{ background: var(--surface-2); color: var(--text-muted); }
 .logro-body{ min-width: 0; }
-.logro-label{ font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.logro-name{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.logro.is-empty .logro-name{ color: #C98BD8; }
+.logro-label{ font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-top: 1px; }
+.logro-value{ margin-top: 6px !important; }
 .logro-value{ font-weight: 700; font-size: 15.5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .logro.is-empty .logro-value{ color: var(--text-muted); font-weight: 500; }
 .logro-num{ font-family: var(--font-mono); color: var(--gold); margin-left: 4px; }
