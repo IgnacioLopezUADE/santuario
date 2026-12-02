@@ -212,7 +212,7 @@ export async function run({ accounts, fetchImpl = fetch, previous = undefined } 
     await sleep(150);
   }
 
-  const data = { generatedAt: new Date().toISOString(), notice, players, errors };
+  const data = { generatedAt: new Date().toISOString(), ddragonVersion: dd.version, notice, players, errors };
   Object.defineProperty(data, 'champions', { value: dd.champions, enumerable: false });
   return data;
 }

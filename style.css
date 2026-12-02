@@ -351,16 +351,33 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
 }
 .logro{
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 12px;
+  column-gap: 14px;
   padding: 12px 18px;
   border-top: 1px solid var(--line-soft);
 }
 .logro-group h3 + .logro{ border-top: 0; }
-.logro-icon{ width: 30px; height: 30px; display: grid; place-items: center; }
-.logro-icon img{ width: 30px; height: 30px; object-fit: contain; }
-.logro.is-empty .logro-icon img{ filter: grayscale(1); opacity: .3; }
+.logro-icon{ width: 40px; height: 40px; display: grid; place-items: center; }
+.logro-art{ width: 40px; height: 40px; border-radius: 9px; display: block; border: 1px solid var(--line); }
+.logro-emblem{ width: 40px; height: 40px; object-fit: contain; }
+.logro.is-empty .logro-art{ filter: grayscale(1) brightness(.75); opacity: .45; }
+.logro.is-empty .logro-emblem{ filter: grayscale(1); opacity: .3; }
+/* insignia propia para los LP (no hay un ícono del juego para esto) */
+.lp-badge{
+  width: 40px; height: 40px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #3B2A66, #1E1630);
+  border: 1px solid #4A3780;
+  color: var(--violet-soft);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -.02em;
+}
+.logro.is-empty .lp-badge{ background: var(--panel-2); border-color: var(--line); color: var(--faint); }
 .logro-mark{
   width: 8px; height: 8px;
   border-radius: 2px;
@@ -464,7 +481,7 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
   }
   .remove{ grid-area: x; }
   .detail{ flex-direction: column; padding: 2px 14px 16px; }
-  .logro{ grid-template-columns: 26px minmax(0, 1fr); row-gap: 4px; padding: 12px 14px; }
+  .logro{ grid-template-columns: 40px minmax(0, 1fr); row-gap: 4px; padding: 12px 14px; }
   .logro-who{ grid-column: 2; text-align: left; max-width: none; }
 }
 
