@@ -615,7 +615,13 @@ a{ color: var(--gold); }
   color: transparent;
   display: inline-block;
 }
-.logros-intro{ margin: 4px 0 16px; font-size: 13px; color: var(--text-muted); }
+.logros-group{
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text);
+  margin: 22px 0 10px;
+}
+.logros-intro{ margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 .logros-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .logro{
   display: flex;

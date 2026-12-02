@@ -340,6 +340,9 @@ function logroCard({ icon, name, label, value, detail, empty }) {
     </article>`;
 }
 
+const dur = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
 function renderLogros(l) {
   const section = $('logros');
   if (!l) { section.classList.add('hidden'); return; }
@@ -348,82 +351,79 @@ function renderLogros(l) {
     ? `Desde el ${fecha(l.inicio + 'T12:00:00-03:00', true)}, en partidas de Solo/Duo.`
     : `El challenge arranca el ${fecha(l.inicio + 'T12:00:00-03:00', true)}. Desde ese día se empiezan a contar los logros.`;
 
-  const cards = [];
+  const glyph = (g) => `<span class="logro-glyph">${g}</span>`;
+  const nadie = (name, label, icon, detail = '') => logroCard({ icon, name, label, value: 'Nadie todavía', detail, empty: true });
+  // Logro "quién tiene más": { value, players }
+  const top = (x, name, label, icon, detail) => (x
+    ? logroCard({ icon, name, label, value: names(x.players), detail: detail(x.value) })
+    : nadie(name, label, icon));
+  // Récord de una partida: { gameName, champion, value, at }
+  const record = (x, name, label, icon, detail) => (x
+    ? logroCard({ icon, name, label, value: escapeHTML(x.gameName), detail: detail(x) })
+    : nadie(name, label, icon));
+  const avg = (x, name, label, icon, detail) => (x
+    ? logroCard({ icon, name, label, value: `${escapeHTML(x.gameName)} <span class="logro-num">${fmt(x.value)}</span>`, detail: detail(x) })
+    : nadie(name, label, icon, `Hace falta jugar ${l.minPartidasKda} partidas`));
+
+  const escalada = [];
   for (const tier of ['DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER']) {
     const f = l.firsts?.[tier];
-    cards.push(logroCard({
-      icon: `<img src="img/ranks/${tier.toLowerCase()}.png" alt="" width="40" height="40" />`,
-      name: TIER_LOGRO[tier],
-      label: `Primero en ${TIER_NAMES[tier]}`,
-      value: f ? escapeHTML(f.gameName) : 'Nadie todavía',
-      detail: f ? (f.alInicio ? 'Ya estaba al empezar el challenge' : `El ${fecha(f.at)}`) : '',
-      empty: !f,
-    }));
+    const icon = `<img src="img/ranks/${tier.toLowerCase()}.png" alt="" width="40" height="40" />`;
+    escalada.push(f
+      ? logroCard({ icon, name: TIER_LOGRO[tier], label: `Primero en ${TIER_NAMES[tier]}`, value: escapeHTML(f.gameName), detail: f.alInicio ? 'Ya estaba al empezar el challenge' : `El ${fecha(f.at)}` })
+      : nadie(TIER_LOGRO[tier], `Primero en ${TIER_NAMES[tier]}`, icon));
   }
+  const esc = l.escalador;
+  escalada.push(esc
+    ? logroCard({ icon: glyph('↑'), name: 'Escalador', label: 'Más LP ganados', value: `${escapeHTML(esc.gameName)} <span class="logro-num">+${esc.value}</span>`, detail: `De ${escapeHTML(esc.from)} a ${escapeHTML(esc.to)}` })
+    : nadie('Escalador', 'Más LP ganados', glyph('↑')));
+  escalada.push(top(l.enLlamas, 'En llamas', 'Racha de victorias más larga', glyph('▲'), (v) => plural(v, 'victoria seguida', 'victorias seguidas')));
+  escalada.push(top(l.mufa, 'Mufa', 'Racha de derrotas más larga', glyph('▼'), (v) => plural(v, 'derrota seguida', 'derrotas seguidas')));
 
   const fp = l.firstPenta;
-  cards.push(logroCard({
-    icon: '<span class="logro-glyph">5</span>',
-    name: 'Pentagrama',
-    label: 'Primera pentakill',
-    value: fp ? escapeHTML(fp.gameName) : 'Nadie todavía',
-    detail: fp ? `Con ${escapeHTML(fp.champion)}, el ${fecha(fp.at)}` : '',
-    empty: !fp,
-  }));
-
-  const mp = l.masPentas;
-  cards.push(logroCard({
-    icon: '<span class="logro-glyph">⚔</span>',
-    name: 'Coleccionista de pentas',
-    label: 'Más pentakills',
-    value: mp ? names(mp.players) : 'Nadie todavía',
-    detail: mp ? `${mp.value} ${mp.value === 1 ? 'pentakill' : 'pentakills'}` : '',
-    empty: !mp,
-  }));
-
-  const mv = l.masMvps;
-  cards.push(logroCard({
-    icon: '<span class="logro-glyph">★</span>',
-    name: 'El carry de la casa',
-    label: 'Más MVPs',
-    value: mv ? names(mv.players) : 'Nadie todavía',
-    detail: mv ? `${mv.value} ${mv.value === 1 ? 'partida' : 'partidas'} como MVP` : '',
-    empty: !mv,
-  }));
-
-  const mpj = l.masPartidas;
-  cards.push(logroCard({
-    icon: '<span class="logro-glyph">#</span>',
-    name: 'No toca pasto',
-    label: 'Más partidas jugadas',
-    value: mpj ? names(mpj.players) : 'Nadie todavía',
-    detail: mpj ? `${mpj.value} ${mpj.value === 1 ? 'partida' : 'partidas'}` : '',
-    empty: !mpj,
-  }));
+  const hazanas = [
+    fp ? logroCard({ icon: glyph('5'), name: 'Pentagrama', label: 'Primera pentakill', value: escapeHTML(fp.gameName), detail: `Con ${escapeHTML(fp.champion)}, el ${fecha(fp.at)}` })
+       : nadie('Pentagrama', 'Primera pentakill', glyph('5')),
+    top(l.masPentas, 'Coleccionista de pentas', 'Más pentakills', glyph('⚔'), (v) => plural(v, 'pentakill', 'pentakills')),
+    record(l.imparable, 'Imparable', 'Racha de kills más larga', glyph('»'), (x) => `${x.value} kills seguidas sin morir con ${escapeHTML(x.champion)}`),
+    record(l.picadora, 'Picadora de carne', 'Más daño en una partida', glyph('✷'), (x) => `${Number(x.value).toLocaleString('es-AR')} de daño con ${escapeHTML(x.champion)}`),
+    top(l.primeraSangre, 'Primera sangre', 'Más first bloods', glyph('1'), (v) => plural(v, 'first blood', 'first bloods')),
+    record(l.fbRapida, 'Kill más tempranera', 'First blood más rápida', glyph('⏱'), (x) => `En el minuto ${dur(x.seconds)} con ${escapeHTML(x.champion)}`),
+    top(l.loboSolitario, 'Lobo solitario', 'Más solo kills', glyph('◆'), (v) => plural(v, 'solo kill', 'solo kills')),
+  ];
 
   const uc = l.unCampeon;
-  cards.push(logroCard({
-    icon: `<span class="logro-glyph">${uc ? escapeHTML(initials(uc.champion)) : '?'}</span>`,
-    name: 'Casado con su main',
-    label: 'Más partidas con un campeón',
-    value: uc ? escapeHTML(uc.gameName) : 'Nadie todavía',
-    detail: uc ? `${uc.games} ${uc.games === 1 ? 'partida' : 'partidas'} con ${escapeHTML(uc.champion)}` : '',
-    empty: !uc,
-  }));
+  const mar = l.maraton;
+  const spd = l.speedrun;
+  const constancia = [
+    top(l.masPartidas, 'No toca pasto', 'Más partidas jugadas', glyph('#'), (v) => plural(v, 'partida', 'partidas')),
+    uc ? logroCard({ icon: glyph(escapeHTML(initials(uc.champion))), name: 'Casado con su main', label: 'Más partidas con un campeón', value: escapeHTML(uc.gameName), detail: `${plural(uc.games, 'partida', 'partidas')} con ${escapeHTML(uc.champion)}` })
+       : nadie('Casado con su main', 'Más partidas con un campeón', glyph('?')),
+    top(l.coleccionista, 'Coleccionista', 'Más campeones distintos', glyph('❖'), (v) => plural(v, 'campeón distinto', 'campeones distintos')),
+    mar ? logroCard({ icon: glyph('∞'), name: 'Maratón', label: 'Partida más larga', value: names(mar.players), detail: `${dur(mar.seconds)} minutos, ${mar.win ? 'victoria' : 'derrota'}, el ${fecha(mar.at)}` })
+        : nadie('Maratón', 'Partida más larga', glyph('∞')),
+    spd ? logroCard({ icon: glyph('⚡'), name: 'Speedrun', label: 'Victoria más rápida', value: names(spd.players), detail: `${dur(spd.seconds)} minutos, el ${fecha(spd.at)}` })
+        : nadie('Speedrun', 'Victoria más rápida', glyph('⚡')),
+  ];
 
-  const kdaCard = (k, name, label, glyph) => logroCard({
-    icon: `<span class="logro-glyph">${glyph}</span>`,
-    name,
-    label,
-    value: k ? `${escapeHTML(k.gameName)} <span class="logro-num">${fmt(k.kda, 2)}</span>` : 'Sin datos todavía',
-    detail: k ? `${fmt(k.avg.k)} / ${fmt(k.avg.d)} / ${fmt(k.avg.a)} de promedio en ${k.games} partidas` : `Hace falta jugar ${l.minPartidasKda} partidas`,
-    empty: !k,
-  });
-  cards.push(kdaCard(l.mejorKda, 'Intocable', 'Mejor KDA', '▲'));
-  cards.push(kdaCard(l.peorKda, 'Donador oficial de oro', 'Peor KDA', '▼'));
+  const kdaCard = (k, name, label, g) => (k
+    ? logroCard({ icon: glyph(g), name, label, value: `${escapeHTML(k.gameName)} <span class="logro-num">${fmt(k.kda, 2)}</span>`, detail: `${fmt(k.avg.k)} / ${fmt(k.avg.d)} / ${fmt(k.avg.a)} de promedio en ${k.games} partidas` })
+    : nadie(name, label, glyph(g), `Hace falta jugar ${l.minPartidasKda} partidas`));
+  const rendimiento = [
+    top(l.masMvps, 'El carry de la casa', 'Más MVPs', glyph('★'), (v) => `${plural(v, 'partida', 'partidas')} como MVP`),
+    kdaCard(l.mejorKda, 'Intocable', 'Mejor KDA', '▲'),
+    kdaCard(l.peorKda, 'Donador oficial de oro', 'Peor KDA', '▼'),
+    avg(l.granjero, 'Granjero del año', 'Más súbditos por minuto', glyph('⚘'), (x) => `De promedio en ${x.games} partidas`),
+    avg(l.ojoHalcon, 'Ojo de halcón', 'Mejor puntaje de visión', glyph('◉'), (x) => `De promedio en ${x.games} partidas`),
+  ];
 
-  $('logrosGrid').innerHTML = cards.join('');
-  $('logrosNota').textContent = `MVP: el de mejor KDA del equipo ganador (Riot no da este dato, lo calculamos nosotros). KDA: (kills + asistencias) / muertes, con un mínimo de ${l.minPartidasKda} partidas. No cuentan los remakes.`;
+  const group = (title, cards) => `<h3 class="logros-group">${title}</h3><div class="logros-grid">${cards.join('')}</div>`;
+  $('logrosGrid').innerHTML =
+    group('La escalada', escalada) +
+    group('Hazañas', hazanas) +
+    group('Constancia', constancia) +
+    group('Rendimiento', rendimiento);
+  $('logrosNota').textContent = `MVP: el de mejor KDA del equipo ganador (Riot no da este dato, lo calculamos nosotros). KDA: (kills + asistencias) / muertes. KDA, súbditos y visión piden un mínimo de ${l.minPartidasKda} partidas. Escalador: LP ganados desde que la cuenta aparece rankeada en el challenge, cada división vale 100 LP. No cuentan los remakes.`;
 }
 
 // cronómetros en vivo

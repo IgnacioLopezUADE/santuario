@@ -67,7 +67,7 @@ Tocando una fila se despliega qué campeón está jugando (si está en partida) 
 
 ## Logros
 
-Debajo de la tabla: primero en Diamante, Maestro, Gran Maestro y Retador (Solo/Duo), primera pentakill, más pentakills, más MVPs, más partidas jugadas, más partidas con un mismo campeón, y mejor y peor KDA (mínimo 5 partidas).
+Debajo de la tabla, en cuatro grupos: **La escalada** (primeros en Diamante, Maestro, Gran Maestro y Retador; más LP ganados; rachas de victorias y derrotas), **Hazañas** (primera pentakill, más pentakills, racha de kills más larga, más daño en una partida, más first bloods, first blood más rápida, más solo kills), **Constancia** (más partidas, más partidas con un campeón, más campeones distintos, partida más larga, victoria más rápida) y **Rendimiento** (más MVPs, mejor y peor KDA, más súbditos por minuto, mejor visión).
 
 - Cuentan las partidas de Solo/Duo desde la fecha de `data/challenge.json` (`"inicio": "AAAA-MM-DD"`). **Si cambiás la fecha, los logros arrancan de cero.**
 - El estado se guarda en `data/logros.json`; lo actualiza la Action sola, no hace falta tocarlo.
