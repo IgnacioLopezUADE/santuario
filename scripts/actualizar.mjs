@@ -233,6 +233,8 @@ if (isMain) {
   const config = { ...raw, inicio: reinicio ? raw.reinicio : raw.inicio };
   if (reinicio) console.log(`Logros: temporada nueva desde ${raw.reinicio}.`);
   const before = await readJson('data/logros.json', null);
+  // Se guarda el texto original: updateLogros modifica el estado en el lugar.
+  const beforeText = before ? JSON.stringify(before, null, 1) + '\n' : '';
   if (!data.notice) {
     try {
       const { state, summary } = await updateLogros({
@@ -241,7 +243,7 @@ if (isMain) {
       });
       data.logros = summary;
       const next = JSON.stringify(state, null, 1) + '\n';
-      if (next !== (before ? JSON.stringify(before, null, 1) + '\n' : '')) await writeFile('data/logros.json', next);
+      if (next !== beforeText) await writeFile('data/logros.json', next);
     } catch (e) {
       console.warn('No pude actualizar los logros:', e.message);
     }
