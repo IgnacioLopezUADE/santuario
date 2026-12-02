@@ -597,7 +597,7 @@ a{ color: var(--gold); }
 .modal-hint{ margin: -4px 0 0; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
 
 @media (max-width: 760px){
-  .card-chevron{ order: 2; margin-left: auto; }
+  .card-chevron{ display: none; }
   .card-details{ order: 5; grid-template-columns: 1fr; }
   .brand-mark{ width: 46px; height: 46px; }
 }
