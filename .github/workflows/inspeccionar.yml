@@ -3,6 +3,8 @@ name: Inspeccionar datos de partidas
 # Diagnóstico manual: Actions → "Inspeccionar datos de partidas" → Run workflow.
 on:
   workflow_dispatch:
+  push:
+    paths: ['scripts/inspeccionar.mjs']
 
 permissions:
   contents: read

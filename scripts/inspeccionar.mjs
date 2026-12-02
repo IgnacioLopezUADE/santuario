@@ -1,5 +1,5 @@
 // scripts/inspeccionar.mjs — herramienta de diagnóstico: baja la última partida de Solo/Duo de
-// cada cuenta y muestra los campos que mencionan aegis / valor / autofill / lp.
+// cada cuenta (las 3 primeras) y muestra los campos que mencionan aegis / valor / autofill / lp.
 import { readFile } from 'node:fs/promises';
 const KEY = process.env.RIOT_API_KEY;
 const riot = async (u) => { const r = await fetch(u, { headers: { 'X-Riot-Token': KEY } }); if (!r.ok) throw new Error(`${r.status} ${u}`); return r.json(); };
