@@ -157,14 +157,14 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
   display: flex;
   align-items: center;
   gap: 18px;
-  max-width: 620px;
+  max-width: 760px;
   margin: 0 auto 6px;
   font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(19px, 2.4vw, 24px);
-  line-height: 1.2;
-  letter-spacing: -.005em;
-  color: var(--muted);
+  font-weight: 800;
+  font-size: clamp(26px, 3.6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--text);
   text-align: center;
   white-space: nowrap;
 }
@@ -173,9 +173,9 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #3A2B60);
+  background: linear-gradient(90deg, transparent, var(--violet));
 }
-.section-title::after{ background: linear-gradient(90deg, #3A2B60, transparent); }
+.section-title::after{ background: linear-gradient(90deg, var(--violet), transparent); }
 .section-gap{ height: 20px; }
 .section-sub{ text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 28px; min-height: 1.5em; }
 
