@@ -142,6 +142,34 @@ main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24p
 .section-gap{ height: 20px; }
 .section-sub{ text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 28px; min-height: 1.5em; }
 
+/* ---------- Cuenta regresiva de la temporada ---------- */
+.countdown{ text-align: center; margin: -4px 0 28px; }
+.countdown-label{ margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.countdown-clock{ display: inline-flex; gap: 10px; }
+.countdown-clock span{
+  min-width: 78px;
+  padding: 10px 8px 8px;
+  border-radius: 12px;
+  background: rgba(35, 26, 58, .6);
+  border: 1px solid #3A2B60;
+  display: grid;
+  gap: 2px;
+}
+.countdown-clock b{
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--text);
+}
+.countdown-clock small{ font-size: 12px; color: var(--violet-soft); }
+@media (max-width: 480px){
+  .countdown-clock{ gap: 6px; }
+  .countdown-clock span{ min-width: 64px; }
+  .countdown-clock b{ font-size: 24px; }
+}
+
 /* ---------- En vivo ---------- */
 .live{
   display: flex;

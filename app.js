@@ -246,6 +246,7 @@ function render() {
     btn.addEventListener('click', (e) => { e.stopPropagation(); removeAccount(btn.dataset.remove, btn.dataset.label); });
   });
 
+  renderCountdown();
   renderLiveStrip(players);
   renderLogros(d.logros);
   renderAdminPanel();
@@ -261,6 +262,30 @@ function renderLiveStrip(players) {
       <span>${escapeHTML(liveLabel(p.live))}, <span class="timer" data-start="${p.live.startedAt}">${clock(p.live.startedAt)}</span></span>
     </span>`).join('');
 }
+
+// ---------- cuenta regresiva hasta el inicio de la temporada ----------
+function seasonStartMs() {
+  const inicio = state.data?.logros?.inicio;
+  if (!inicio) return null;
+  return String(inicio).includes('T') ? Date.parse(inicio) : Date.parse(`${inicio}T00:00:00-03:00`);
+}
+
+function renderCountdown() {
+  const el = $('countdown');
+  const start = seasonStartMs();
+  const left = start ? start - Date.now() : 0;
+  if (!start || left <= 0) { el.classList.add('hidden'); return; } // arrancó: desaparece
+  el.classList.remove('hidden');
+  const s = Math.floor(left / 1000);
+  const parts = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+  for (const [unit, value] of Object.entries(parts)) {
+    const b = el.querySelector(`[data-unit="${unit}"]`);
+    const text = String(value).padStart(2, '0');
+    if (b.textContent !== text) b.textContent = text;
+  }
+  el.querySelector('[data-unit="d"]').nextElementSibling.textContent = parts.d === 1 ? 'día' : 'días';
+}
+setInterval(renderCountdown, 1000);
 
 function renderUpdated() {
   const d = state.data;
