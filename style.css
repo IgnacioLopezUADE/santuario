@@ -128,7 +128,7 @@ body{ background: var(--bg); }
 .btn-ghost:hover{ color: var(--text); border-color: var(--faint); }
 
 /* ---------- Título principal ---------- */
-.hero{ text-align: center; margin: 28px 0 56px; }
+.hero{ text-align: center; margin: 36px 0 72px; }
 .hero-kicker{
   margin: 0;
   font-family: var(--display);
@@ -154,14 +154,28 @@ body{ background: var(--bg); }
 main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
 .section + .section{ margin-top: 88px; }
 .section-title{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 620px;
+  margin: 0 auto 6px;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(28px, 4.2vw, 40px);
-  line-height: 1.05;
-  letter-spacing: -.025em;
+  font-weight: 600;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -.005em;
+  color: var(--muted);
   text-align: center;
-  margin: 24px 0 8px;
+  white-space: nowrap;
 }
+/* línea a cada lado: separa la sección sin competir con el título principal */
+.section-title::before, .section-title::after{
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #3A2B60);
+}
+.section-title::after{ background: linear-gradient(90deg, #3A2B60, transparent); }
 .section-gap{ height: 20px; }
 .section-sub{ text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 28px; min-height: 1.5em; }
 
