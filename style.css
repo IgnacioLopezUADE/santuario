@@ -127,14 +127,35 @@ body{ background: var(--bg); }
 .btn-ghost{ background: rgba(15,13,19,.5); border-color: var(--line); color: var(--muted); }
 .btn-ghost:hover{ color: var(--text); border-color: var(--faint); }
 
+/* ---------- Título principal ---------- */
+.hero{ text-align: center; margin: 28px 0 56px; }
+.hero-kicker{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(18px, 2.6vw, 26px);
+  letter-spacing: -.01em;
+  color: var(--violet-soft);
+}
+.hero-title{
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(64px, 13vw, 148px);
+  line-height: .9;
+  letter-spacing: -.045em;
+  color: var(--text);
+  text-shadow: 0 6px 40px rgba(139, 92, 246, .35);
+}
+
 /* ---------- Secciones ---------- */
 main{ flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 24px 24px 80px; }
 .section + .section{ margin-top: 88px; }
 .section-title{
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(32px, 5.2vw, 52px);
-  line-height: 1.02;
+  font-size: clamp(28px, 4.2vw, 40px);
+  line-height: 1.05;
   letter-spacing: -.025em;
   text-align: center;
   margin: 24px 0 8px;

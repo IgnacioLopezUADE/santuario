@@ -289,7 +289,7 @@ setInterval(renderCountdown, 1000);
 
 function renderUpdated() {
   const d = state.data;
-  $('updated').textContent = d?.generatedAt ? `SoloQ challenge entre amigos. Actualizado ${ago(d.generatedAt)}.` : '';
+  $('updated').textContent = d?.generatedAt ? `Actualizado ${ago(d.generatedAt)}.` : '';
 }
 
 function renderAdminPanel() {
