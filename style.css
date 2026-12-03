@@ -138,14 +138,16 @@ body{ background: var(--bg); }
   color: var(--violet-soft);
 }
 .hero-title{
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(64px, 13vw, 148px);
-  line-height: .9;
-  letter-spacing: -.045em;
+  margin: 6px 0 0;
+  font-family: 'Jost', var(--body);
+  font-weight: 300;
+  font-size: clamp(52px, 10.5vw, 124px);
+  line-height: 1;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-right: -.14em; /* compensa el espaciado de la última letra para que quede centrado */
   color: var(--text);
-  text-shadow: 0 6px 40px rgba(139, 92, 246, .35);
+  text-shadow: 0 6px 40px rgba(139, 92, 246, .3);
 }
 
 /* ---------- Secciones ---------- */
