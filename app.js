@@ -12,6 +12,8 @@ const USE_CHAMPION_PHOTOS = false;
 
 const ACCOUNTS_PATH = 'data/accounts.json';
 const REFRESH_MS = 60_000;
+const LIVE_MAX_DATA_AGE = 20 * 60_000; // datos de hace más de 20 min: no se muestra "en vivo"
+const LIVE_MAX_GAME = 75 * 60_000;     // ninguna partida de SoloQ dura más de ~75 min
 const TOKEN_KEY = 'santuario_gh_token';
 
 const TIER_ORDER = ['UNRANKED', 'IRON', 'BRONZE', 'SILVER', 'GOLD', 'PLATINUM', 'EMERALD', 'DIAMOND', 'MASTER', 'GRANDMASTER', 'CHALLENGER'];
@@ -222,7 +224,13 @@ function rowHTML(p, position, isAdmin) {
 function render() {
   const d = state.data;
   if (!d) return;
-  const players = [...(d.players || [])].sort((a, b) => eloScore(b) - eloScore(a));
+  // "En vivo" solo si el dato es reciente: si la página no se actualizó hace rato, o la
+  // partida lleva demasiado tiempo, se asume que ya terminó.
+  const dataAge = d.generatedAt ? Date.now() - Date.parse(d.generatedAt) : Infinity;
+  const liveOk = (live) => live && dataAge < LIVE_MAX_DATA_AGE && (!live.startedAt || Date.now() - live.startedAt < LIVE_MAX_GAME);
+  const players = [...(d.players || [])]
+    .map((p) => (p.live && !liveOk(p.live) ? { ...p, live: null } : p))
+    .sort((a, b) => eloScore(b) - eloScore(a));
   const grid = $('accountsGrid');
   const isAdmin = !!state.token;
 
