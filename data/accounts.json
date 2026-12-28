@@ -43,5 +43,10 @@
     "gameName": "Haxpad",
     "tagLine": "LAS",
     "platform": "la2"
+  },
+  {
+    "gameName": "Barrelly Legal",
+    "tagLine": "LAS",
+    "platform": "la2"
   }
 ]
