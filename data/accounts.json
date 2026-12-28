@@ -48,5 +48,10 @@
     "gameName": "Barrelly Legal",
     "tagLine": "LAS",
     "platform": "la2"
+  },
+  {
+    "gameName": "BarrelyLegal",
+    "tagLine": "LAS",
+    "platform": "la2"
   }
 ]
