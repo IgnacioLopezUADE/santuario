@@ -5,74 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tryhard · SoloQ Challenge del Santuario</title>
 <meta name="description" content="Tabla de clasificación y logros del SoloQ challenge del Santuario." />
-<meta name="theme-color" content="#0F0D13" />
+<meta name="theme-color" content="#3A1FB0" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" type="image/png" href="img/santuario.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="sky" aria-hidden="true"></div>
+  <div class="arriba">
+    <!-- El cielo del Santuario: la foto del grupo, nubes que pasan, los cables y la sierra -->
+    <div class="cielo" aria-hidden="true">
+      <img class="cielo-foto" src="img/santuario.png" alt="" />
+      <span class="nube nube-1"></span>
+      <span class="nube nube-2"></span>
+      <span class="nube nube-3"></span>
+      <svg class="cielo-cables" viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path d="M-20 38 Q 620 250 1460 120" />
+        <path d="M-20 70 Q 640 292 1460 156" />
+        <path d="M-20 172 Q 760 318 1460 232" />
+      </svg>
+    </div>
+    <div class="cielo-sierra" aria-hidden="true"></div>
 
-  <header class="bar">
-    <a class="brand" href="./">
-      <img src="img/santuario.gif" alt="" width="36" height="36" />
-      <span>Santuario</span>
-    </a>
-    <div class="bar-actions" id="topbarActions"></div>
-  </header>
+    <header class="barra">
+      <a class="marca" href="./">
+        <img src="img/santuario.gif" alt="" width="36" height="36" />
+        <span>Santuario</span>
+      </a>
+      <div class="barra-acciones" id="topbarActions"></div>
+    </header>
+
+    <section class="portada" aria-labelledby="titulo">
+      <div class="portada-titulo">
+        <h1 id="titulo">Tryhard</h1>
+        <p>SoloQ Challenge del Santuario</p>
+      </div>
+
+      <div class="portada-lado">
+        <div id="countdown" class="cuenta hidden" role="timer" aria-live="off">
+          <p class="cuenta-rotulo">La temporada arranca en</p>
+          <div class="cuenta-reloj">
+            <span><b data-unit="d">00</b><small>días</small></span>
+            <span><b data-unit="h">00</b><small>horas</small></span>
+            <span><b data-unit="m">00</b><small>minutos</small></span>
+            <span><b data-unit="s">00</b><small>segundos</small></span>
+          </div>
+          <p id="countdownDate" class="cuenta-fecha"></p>
+        </div>
+
+        <div id="liveStrip" class="vivo hidden" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
 
   <main>
-    <section class="section" aria-labelledby="boardTitle">
-      <header class="hero">
-        <p class="hero-kicker">SoloQ Challenge</p>
-        <h1 class="hero-title">Tryhard</h1>
-      </header>
-      <h2 id="boardTitle" class="section-title">Tabla de clasificación</h2>
-      <p id="updated" class="section-sub"></p>
-
-      <div id="countdown" class="countdown hidden" role="timer" aria-live="off">
-        <p class="countdown-label">La temporada arranca en</p>
-        <div class="countdown-clock">
-          <span><b data-unit="d">00</b><small>días</small></span>
-          <span><b data-unit="h">00</b><small>horas</small></span>
-          <span><b data-unit="m">00</b><small>minutos</small></span>
-          <span><b data-unit="s">00</b><small>segundos</small></span>
-        </div>
+    <section class="bloque" aria-labelledby="boardTitle">
+      <div class="bloque-cabeza">
+        <h2 id="boardTitle">Tabla de clasificación</h2>
+        <p id="updated" class="bloque-nota"></p>
       </div>
-      <div id="liveStrip" class="live hidden" aria-live="polite"></div>
-      <div id="adminPanel" class="admin-panel hidden"></div>
 
-      <div class="board" role="table" aria-label="Tabla de clasificación">
-        <div class="board-head" role="row">
-          <span role="columnheader" class="c-pos">#</span>
-          <span role="columnheader">Jugador</span>
-          <span role="columnheader">Elo</span>
-          <span role="columnheader">Winrate</span>
-          <span role="columnheader" class="c-vd">V / D</span>
-          <span aria-hidden="true"></span>
+      <div id="adminPanel" class="avisos hidden"></div>
+
+      <div class="tabla" id="board">
+        <div class="tabla-cabeza" aria-hidden="true">
+          <span class="c-pos">#</span>
+          <span>Jugador</span>
+          <span>Elo</span>
+          <span class="c-gap">Al líder</span>
+          <span class="c-forma">Últimas 5</span>
+          <span>Winrate</span>
+          <span class="c-vd">V / D</span>
+          <span></span>
         </div>
-        <div id="accountsGrid" role="rowgroup"></div>
-        <div id="emptyState" class="empty hidden">
+        <ol id="accountsGrid" class="tabla-filas"></ol>
+        <div id="emptyState" class="vacio hidden">
           <p>Todavía no hay cuentas. Entrá al modo administrador y agregá la primera.</p>
         </div>
       </div>
-      <p class="board-hint">Tocá una fila para ver qué está jugando y su campeón más jugado.</p>
+      <p class="tabla-pie">Tocá una fila para ver qué está jugando y sus campeones.</p>
     </section>
 
-    <section id="logros" class="section hidden" aria-labelledby="logrosTitle">
-      <h2 id="logrosTitle" class="section-title">Logros</h2>
-      <div class="section-gap"></div>
+    <section id="partidas" class="bloque hidden" aria-labelledby="partidasTitle">
+      <div class="bloque-cabeza">
+        <h2 id="partidasTitle">Últimas partidas</h2>
+        <p class="bloque-nota">De SoloQ, entre todos.</p>
+      </div>
+      <ol id="partidasLista" class="partidas"></ol>
+      <button id="partidasMas" class="btn btn-suave" type="button" aria-expanded="false" aria-controls="partidasLista">Ver más</button>
+    </section>
+
+    <section id="logros" class="bloque hidden" aria-labelledby="logrosTitle">
+      <div class="cartel">
+        <img class="cartel-foto" src="img/fondo-puerto.jpg" alt="" loading="lazy" />
+        <div class="bloque-cabeza">
+          <h2 id="logrosTitle">Logros</h2>
+          <p id="logrosIntro" class="bloque-nota"></p>
+        </div>
+      </div>
       <div id="logrosGrid" class="logros"></div>
       <p id="logrosNota" class="logros-nota"></p>
     </section>
+
+    <section id="carrera" class="bloque hidden" aria-labelledby="carreraTitle">
+      <div class="bloque-cabeza">
+        <h2 id="carreraTitle">La carrera</h2>
+        <p id="carreraNota" class="bloque-nota"></p>
+      </div>
+      <div id="carreraPlot" class="carrera"></div>
+      <details class="carrera-numeros">
+        <summary>Ver los números</summary>
+        <div id="carreraTabla" class="carrera-tabla"></div>
+      </details>
+    </section>
+
+    <section id="cara" class="bloque hidden" aria-labelledby="caraTitle">
+      <div class="bloque-cabeza">
+        <h2 id="caraTitle">Cara a cara</h2>
+        <p class="bloque-nota">Elegí dos y comparalos.</p>
+      </div>
+      <div class="cara">
+        <div class="cara-lado" id="caraA">
+          <div class="cara-fondo" aria-hidden="true"></div>
+          <select aria-label="Primer jugador"></select>
+        </div>
+        <div class="cara-lado is-der" id="caraB">
+          <div class="cara-fondo" aria-hidden="true"></div>
+          <select aria-label="Segundo jugador"></select>
+        </div>
+        <p id="caraMedio" class="cara-medio"></p>
+      </div>
+      <table id="caraTabla" class="cara-tabla"></table>
+      <p class="cara-pie">Cada estadística vale un punto, menos el rol y las partidas jugadas. Salvo el elo, todo cuenta desde el inicio del challenge.</p>
+    </section>
+
+    <section id="reglas" class="bloque hidden" aria-labelledby="reglasTitle">
+      <div class="bloque-cabeza">
+        <h2 id="reglasTitle">Reglas</h2>
+      </div>
+      <dl id="reglasLista" class="reglas"></dl>
+    </section>
+
+    <section id="duosSeccion" class="bloque hidden" aria-labelledby="duosTitle">
+      <div class="bloque-cabeza">
+        <h2 id="duosTitle">Dúos</h2>
+        <p class="bloque-nota">No están permitidos en el challenge.</p>
+      </div>
+      <div id="duos" class="duos"></div>
+      <p class="duos-nota">Riot no informa quién entró a la cola con quién: se avisa cuando dos cuentas caen en el mismo equipo. Una vez sola puede ser casualidad.</p>
+    </section>
   </main>
 
-  <footer class="footer">
-    <p>Santuario no está afiliado a Riot Games. League of Legends y Riot Games son marcas registradas de Riot Games, Inc. Datos de la API oficial de Riot Games.</p>
+  <!-- Cierre: vuelve el cielo del Santuario -->
+  <footer class="pie">
+    <div class="pie-cielo" aria-hidden="true">
+      <img class="cielo-foto" src="img/santuario.png" alt="" loading="lazy" />
+    </div>
+    <div class="pie-sierra" aria-hidden="true"></div>
+    <div class="pie-texto">
+      <p class="pie-marca"><img src="img/santuario.gif" alt="" width="56" height="56" loading="lazy" /><span>Santuario</span></p>
+      <p class="pie-legal">Santuario no está afiliado a Riot Games. League of Legends y Riot Games son marcas registradas de Riot Games, Inc. Datos de la API oficial de Riot Games.</p>
+    </div>
   </footer>
 
   <!-- Modo administrador -->
@@ -127,6 +224,22 @@
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-close="addModal">Cancelar</button>
           <button type="submit" class="btn btn-primary" id="searchBtn">Agregar cuenta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Iniciar el challenge -->
+  <div id="startModal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <h2 id="startTitle">Iniciar el challenge</h2>
+      <form id="startForm">
+        <p class="modal-text">Arranca para todos en este momento, sin esperar a la fecha programada. Las partidas, los logros y La carrera cuentan desde ahora; lo jugado antes no suma.</p>
+        <p class="modal-hint">No se puede deshacer desde acá: para volver a programarlo hay que cambiar <code>"inicio"</code> en <code>data/challenge.json</code>, y los logros vuelven a cero.</p>
+        <p id="startError" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="startModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="startBtn">Iniciar ahora</button>
         </div>
       </form>
     </div>
