@@ -1,0 +1,1321 @@
+{
+ "generatedAt": "2026-12-28T20:41:17.229Z",
+ "ddragonVersion": "16.24.1",
+ "notice": null,
+ "players": [
+  {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/5030.png",
+   "level": 898,
+   "queueType": "solo",
+   "tier": "EMERALD",
+   "tierLabel": "Esmeralda",
+   "rank": "I",
+   "lp": 82,
+   "wins": 52,
+   "losses": 50,
+   "winrate": 51,
+   "topChampion": {
+    "name": "Diana",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png",
+    "points": 554255,
+    "level": 53
+   },
+   "live": {
+    "startedAt": 1798489537229,
+    "queueId": 420,
+    "queueLabel": "Solo/Duo",
+    "champion": {
+     "name": "Diana",
+     "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Diana.png"
+    },
+    "equipo": "la2-demo-100"
+   },
+   "stale": false
+  },
+  {
+   "gameName": "Mazorhae",
+   "tagLine": "LAS",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/6550.png",
+   "level": 252,
+   "queueType": "solo",
+   "tier": "CHALLENGER",
+   "tierLabel": "Retador",
+   "rank": "I",
+   "lp": 1043,
+   "wins": 94,
+   "losses": 51,
+   "winrate": 64.8,
+   "topChampion": {
+    "name": "Cho'Gath",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
+    "points": 159160,
+    "level": 17
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "princesa",
+   "tagLine": "mercy",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/4639.png",
+   "level": 87,
+   "queueType": "solo",
+   "tier": "PLATINUM",
+   "tierLabel": "Platino",
+   "rank": "II",
+   "lp": 47,
+   "wins": 24,
+   "losses": 22,
+   "winrate": 52.2,
+   "topChampion": {
+    "name": "Nautilus",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png",
+    "points": 121497,
+    "level": 14
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/5917.png",
+   "level": 518,
+   "queueType": "solo",
+   "tier": "MASTER",
+   "tierLabel": "Maestro",
+   "rank": "I",
+   "lp": 238,
+   "wins": 77,
+   "losses": 64,
+   "winrate": 54.6,
+   "topChampion": {
+    "name": "Hecarim",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Hecarim.png",
+    "points": 550510,
+    "level": 53
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "ORT Lonida",
+   "tagLine": "023",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/6700.png",
+   "level": 613,
+   "queueType": "solo",
+   "tier": "GRANDMASTER",
+   "tierLabel": "Gran Maestro",
+   "rank": "I",
+   "lp": 612,
+   "wins": 81,
+   "losses": 58,
+   "winrate": 58.3,
+   "topChampion": {
+    "name": "Kai'Sa",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Kaisa.png",
+    "points": 261055,
+    "level": 26
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "RONALDINIO",
+   "tagLine": "LAS",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/5977.png",
+   "level": 521,
+   "queueType": "solo",
+   "tier": "DIAMOND",
+   "tierLabel": "Diamante",
+   "rank": "IV",
+   "lp": 14,
+   "wins": 60,
+   "losses": 55,
+   "winrate": 52.2,
+   "topChampion": {
+    "name": "Lee Sin",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+    "points": 210120,
+    "level": 19
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "ANT1S3MIT4666",
+   "tagLine": "SKB",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/504.png",
+   "level": 416,
+   "queueType": "solo",
+   "tier": "EMERALD",
+   "tierLabel": "Esmeralda",
+   "rank": "IV",
+   "lp": 9,
+   "wins": 33,
+   "losses": 41,
+   "winrate": 44.6,
+   "topChampion": {
+    "name": "Lee Sin",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/LeeSin.png",
+    "points": 308673,
+    "level": 26
+   },
+   "live": null,
+   "stale": false
+  },
+  {
+   "gameName": "HaxPad",
+   "tagLine": "LAS",
+   "platform": "la2",
+   "platformLabel": "LAS",
+   "profileIconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/profileicon/4911.png",
+   "level": 433,
+   "queueType": "solo",
+   "tier": "DIAMOND",
+   "tierLabel": "Diamante",
+   "rank": "I",
+   "lp": 71,
+   "wins": 96,
+   "losses": 88,
+   "winrate": 52.2,
+   "topChampion": {
+    "name": "Nautilus",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png",
+    "points": 364094,
+    "level": 34
+   },
+   "live": {
+    "startedAt": 1798489537229,
+    "queueId": 420,
+    "queueLabel": "Solo/Duo",
+    "champion": {
+     "name": "Nautilus",
+     "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nautilus.png"
+    },
+    "equipo": "la2-demo-100"
+   },
+   "stale": false
+  }
+ ],
+ "errors": [],
+ "logros": {
+  "inicio": "2026-12-16T03:00:00.000Z",
+  "empezado": true,
+  "jugadores": {
+   "lolw#asd@la2": {
+    "partidas": 32,
+    "victorias": 19,
+    "forma": [1, 1, 1, 0, 1],
+    "racha": 1,
+    "kda": 2.79,
+    "campeones": [
+     {
+      "champion": "Diana",
+      "games": 23,
+      "wins": 14
+     },
+     {
+      "champion": "Ahri",
+      "games": 9,
+      "wins": 5
+     }
+    ],
+    "roles": [
+     {
+      "rol": "MIDDLE",
+      "games": 29,
+      "wins": 18
+     },
+     {
+      "rol": "UTILITY",
+      "games": 3,
+      "wins": 1
+     }
+    ],
+    "mvps": 11,
+    "soloKills": 38,
+    "csMin": 7.1
+   },
+   "mazorhae#las@la2": {
+    "partidas": 45,
+    "victorias": 33,
+    "forma": [1, 1, 1, 1, 1],
+    "racha": 14,
+    "kda": 2.62,
+    "campeones": [
+     {
+      "champion": "Cho'Gath",
+      "games": 32,
+      "wins": 25
+     },
+     {
+      "champion": "Malphite",
+      "games": 8,
+      "wins": 6
+     },
+     {
+      "champion": "Ornn",
+      "games": 4,
+      "wins": 2
+     },
+     {
+      "champion": "Sion",
+      "games": 1,
+      "wins": 0
+     }
+    ],
+    "roles": [
+     {
+      "rol": "TOP",
+      "games": 38,
+      "wins": 28
+     },
+     {
+      "rol": "UTILITY",
+      "games": 7,
+      "wins": 5
+     }
+    ],
+    "mvps": 26,
+    "soloKills": 41,
+    "csMin": 7.4
+   },
+   "princesa#mercy@la2": {
+    "partidas": 14,
+    "victorias": 4,
+    "forma": [0, 0, 1, 1, 1],
+    "racha": 3,
+    "kda": 1.87,
+    "campeones": [
+     {
+      "champion": "Lux",
+      "games": 12,
+      "wins": 3
+     },
+     {
+      "champion": "Morgana",
+      "games": 2,
+      "wins": 1
+     }
+    ],
+    "roles": [
+     {
+      "rol": "UTILITY",
+      "games": 11,
+      "wins": 4
+     },
+     {
+      "rol": "MIDDLE",
+      "games": 3,
+      "wins": 0
+     }
+    ],
+    "mvps": 2,
+    "soloKills": 6,
+    "csMin": 3.2
+   },
+   "jinetecromado#911@la2": {
+    "partidas": 44,
+    "victorias": 24,
+    "forma": [1, 1, 0, 1, 0],
+    "racha": -1,
+    "kda": 2.71,
+    "campeones": [
+     {
+      "champion": "Hecarim",
+      "games": 30,
+      "wins": 17
+     },
+     {
+      "champion": "Viego",
+      "games": 10,
+      "wins": 5
+     },
+     {
+      "champion": "Vi",
+      "games": 4,
+      "wins": 2
+     }
+    ],
+    "roles": [
+     {
+      "rol": "JUNGLE",
+      "games": 42,
+      "wins": 23
+     },
+     {
+      "rol": "TOP",
+      "games": 2,
+      "wins": 1
+     }
+    ],
+    "mvps": 13,
+    "soloKills": 27,
+    "csMin": 6.3
+   },
+   "ort lonida#023@la2": {
+    "partidas": 43,
+    "victorias": 22,
+    "forma": [1, 1, 0, 1, 1],
+    "racha": 2,
+    "kda": 2.3,
+    "campeones": [
+     {
+      "champion": "Kai'Sa",
+      "games": 31,
+      "wins": 16
+     },
+     {
+      "champion": "Ezreal",
+      "games": 12,
+      "wins": 6
+     }
+    ],
+    "roles": [
+     {
+      "rol": "BOTTOM",
+      "games": 40,
+      "wins": 20
+     },
+     {
+      "rol": "MIDDLE",
+      "games": 3,
+      "wins": 2
+     }
+    ],
+    "mvps": 9,
+    "soloKills": 54,
+    "csMin": 8.1
+   },
+   "ronaldinio#las@la2": {
+    "partidas": 36,
+    "victorias": 22,
+    "forma": [0, 0, 1, 1, 1],
+    "racha": 3,
+    "kda": 2.33,
+    "campeones": [
+     {
+      "champion": "Lee Sin",
+      "games": 26,
+      "wins": 16
+     },
+     {
+      "champion": "Graves",
+      "games": 10,
+      "wins": 6
+     }
+    ],
+    "roles": [
+     {
+      "rol": "JUNGLE",
+      "games": 30,
+      "wins": 18
+     },
+     {
+      "rol": "UTILITY",
+      "games": 6,
+      "wins": 4
+     }
+    ],
+    "mvps": 12,
+    "soloKills": 33,
+    "csMin": 6
+   },
+   "ant1s3mit4666#skb@la2": {
+    "partidas": 23,
+    "victorias": 11,
+    "forma": [1, 0, 0, 0, 0],
+    "racha": -4,
+    "kda": 2.79,
+    "campeones": [
+     {
+      "champion": "Yasuo",
+      "games": 19,
+      "wins": 9
+     },
+     {
+      "champion": "Yone",
+      "games": 4,
+      "wins": 2
+     }
+    ],
+    "roles": [
+     {
+      "rol": "MIDDLE",
+      "games": 18,
+      "wins": 9
+     },
+     {
+      "rol": "TOP",
+      "games": 5,
+      "wins": 2
+     }
+    ],
+    "mvps": 4,
+    "soloKills": 22,
+    "csMin": 7.3
+   },
+   "haxpad#las@la2": {
+    "partidas": 46,
+    "victorias": 22,
+    "forma": [1, 0, 1, 1, 0],
+    "racha": -1,
+    "kda": 2.62,
+    "campeones": [
+     {
+      "champion": "Nautilus",
+      "games": 22,
+      "wins": 11
+     },
+     {
+      "champion": "Thresh",
+      "games": 9,
+      "wins": 4
+     },
+     {
+      "champion": "Leona",
+      "games": 9,
+      "wins": 4
+     },
+     {
+      "champion": "Blitzcrank",
+      "games": 4,
+      "wins": 2
+     },
+     {
+      "champion": "Pyke",
+      "games": 2,
+      "wins": 1
+     }
+    ],
+    "roles": [
+     {
+      "rol": "UTILITY",
+      "games": 37,
+      "wins": 18
+     },
+     {
+      "rol": "MIDDLE",
+      "games": 9,
+      "wins": 4
+     }
+    ],
+    "mvps": 6,
+    "soloKills": 9,
+    "csMin": 1.9
+   }
+  },
+  "firsts": {
+   "DIAMOND": {
+    "gameName": "ORT Lonida",
+    "tagLine": "023",
+    "at": "2026-12-17T12:36:00.000Z"
+   },
+   "MASTER": {
+    "gameName": "Mazorhae",
+    "tagLine": "LAS",
+    "at": "2026-12-20T07:48:00.000Z"
+   },
+   "GRANDMASTER": {
+    "gameName": "Mazorhae",
+    "tagLine": "LAS",
+    "at": "2026-12-23T17:24:00.000Z"
+   },
+   "CHALLENGER": {
+    "gameName": "Mazorhae",
+    "tagLine": "LAS",
+    "at": "2026-12-26T10:12:00.000Z"
+   }
+  },
+  "escudoValor": {
+   "value": 9,
+   "players": [
+    {
+     "gameName": "HaxPad",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "dobleONada": {
+   "value": 4,
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    },
+    {
+     "gameName": "RONALDINIO",
+     "tagLine": "LAS"
+    },
+    {
+     "gameName": "HaxPad",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "enLlamas": {
+   "value": 14,
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "mufa": {
+   "value": 7,
+   "players": [
+    {
+     "gameName": "princesa",
+     "tagLine": "mercy"
+    }
+   ]
+  },
+  "firstPenta": {
+   "gameName": "Mazorhae",
+   "tagLine": "LAS",
+   "champion": "Malphite",
+   "at": "2026-12-16T22:56:18.080Z"
+  },
+  "masPentas": {
+   "value": 3,
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "imparable": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "champion": "Diana",
+   "value": 8,
+   "at": "2026-12-20T18:10:17.174Z"
+  },
+  "picadora": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "champion": "Diana",
+   "value": 56831,
+   "at": "2026-12-20T18:10:17.174Z"
+  },
+  "primeraSangre": {
+   "value": 11,
+   "players": [
+    {
+     "gameName": "JINETECROMADO",
+     "tagLine": "911"
+    }
+   ]
+  },
+  "fbRapida": {
+   "gameName": "JINETECROMADO",
+   "tagLine": "911",
+   "champion": "Hecarim",
+   "seconds": 97,
+   "at": "2026-12-21T15:00:00.000Z"
+  },
+  "loboSolitario": {
+   "value": 54,
+   "players": [
+    {
+     "gameName": "ORT Lonida",
+     "tagLine": "023"
+    }
+   ]
+  },
+  "demoledor": {
+   "value": 85,
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    },
+    {
+     "gameName": "JINETECROMADO",
+     "tagLine": "911"
+    },
+    {
+     "gameName": "RONALDINIO",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "masPartidas": {
+   "value": 46,
+   "players": [
+    {
+     "gameName": "HaxPad",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "unCampeon": {
+   "gameName": "Mazorhae",
+   "tagLine": "LAS",
+   "champion": "Cho'Gath",
+   "games": 32
+  },
+  "coleccionista": {
+   "value": 5,
+   "players": [
+    {
+     "gameName": "HaxPad",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "maraton": {
+   "players": [
+    {
+     "gameName": "HaxPad",
+     "tagLine": "LAS"
+    }
+   ],
+   "seconds": 2695,
+   "win": true,
+   "at": "2026-12-26T10:10:44.568Z"
+  },
+  "speedrun": {
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    }
+   ],
+   "seconds": 915,
+   "at": "2026-12-21T22:34:06.561Z"
+  },
+  "masMvps": {
+   "value": 26,
+   "players": [
+    {
+     "gameName": "Mazorhae",
+     "tagLine": "LAS"
+    }
+   ]
+  },
+  "mejorKda": {
+   "gameName": "lolw",
+   "tagLine": "asd",
+   "kda": 2.79,
+   "games": 32,
+   "avg": {
+    "k": 6.97,
+    "d": 5.13,
+    "a": 7.34
+   }
+  },
+  "peorKda": {
+   "gameName": "princesa",
+   "tagLine": "mercy",
+   "kda": 1.87,
+   "games": 14,
+   "avg": {
+    "k": 7.29,
+    "d": 6.21,
+    "a": 4.36
+   }
+  },
+  "granjero": {
+   "gameName": "ORT Lonida",
+   "tagLine": "023",
+   "value": 8.1,
+   "games": 43
+  },
+  "ojoHalcon": {
+   "gameName": "HaxPad",
+   "tagLine": "LAS",
+   "value": 62.4,
+   "games": 46
+  },
+  "soloTop": {
+   "lolw#asd@la2": {
+    "champion": "Diana",
+    "games": 23
+   },
+   "mazorhae#las@la2": {
+    "champion": "Cho'Gath",
+    "games": 32
+   },
+   "princesa#mercy@la2": {
+    "champion": "Lux",
+    "games": 12
+   },
+   "jinetecromado#911@la2": {
+    "champion": "Hecarim",
+    "games": 30
+   },
+   "ort lonida#023@la2": {
+    "champion": "Kai'Sa",
+    "games": 31
+   },
+   "ronaldinio#las@la2": {
+    "champion": "Lee Sin",
+    "games": 26
+   },
+   "ant1s3mit4666#skb@la2": {
+    "champion": "Yasuo",
+    "games": 19
+   },
+   "haxpad#las@la2": {
+    "champion": "Nautilus",
+    "games": 22
+   }
+  },
+  "partidas": 283,
+  "minPartidasKda": 5,
+  "duos": [
+   {
+    "cuentas": [
+     {
+      "key": "haxpad#las@la2",
+      "gameName": "HaxPad"
+     },
+     {
+      "key": "ort lonida#023@la2",
+      "gameName": "ORT Lonida"
+     }
+    ],
+    "nivel": "duo",
+    "veces": 4,
+    "ganadas": 3,
+    "enContra": 0,
+    "partidas": [
+     {
+      "id": "DEMO_4",
+      "at": "2026-12-18T22:55:12.000Z",
+      "win": true,
+      "campeones": [
+       "Nautilus",
+       "Ezreal"
+      ]
+     },
+     {
+      "id": "DEMO_3",
+      "at": "2026-12-18T21:57:36.000Z",
+      "win": false,
+      "campeones": [
+       "Leona",
+       "Kai'Sa"
+      ]
+     },
+     {
+      "id": "DEMO_2",
+      "at": "2026-12-17T23:38:24.000Z",
+      "win": true,
+      "campeones": [
+       "Thresh",
+       "Ezreal"
+      ]
+     },
+     {
+      "id": "DEMO_1",
+      "at": "2026-12-17T22:40:48.000Z",
+      "win": true,
+      "campeones": [
+       "Nautilus",
+       "Kai'Sa"
+      ]
+     }
+    ]
+   },
+   {
+    "cuentas": [
+     {
+      "key": "ant1s3mit4666#skb@la2",
+      "gameName": "ANT1S3MIT4666"
+     },
+     {
+      "key": "ronaldinio#las@la2",
+      "gameName": "RONALDINIO"
+     }
+    ],
+    "nivel": "posible",
+    "veces": 1,
+    "ganadas": 0,
+    "enContra": 0,
+    "partidas": [
+     {
+      "id": "DEMO_5",
+      "at": "2026-12-27T22:12:00.000Z",
+      "win": false,
+      "campeones": [
+       "Yasuo",
+       "Lee Sin"
+      ]
+     }
+    ]
+   }
+  ],
+  "ultimas": [
+   {
+    "key": "ronaldinio#las@la2",
+    "at": "2026-12-28T20:05:17.229Z",
+    "champion": "Lee Sin",
+    "rol": "UTILITY",
+    "k": 2,
+    "d": 5,
+    "a": 16,
+    "win": true,
+    "segundos": 2018,
+    "lp": 52,
+    "aegis": true
+   },
+   {
+    "key": "jinetecromado#911@la2",
+    "at": "2026-12-28T19:47:17.229Z",
+    "champion": "Hecarim",
+    "rol": "JUNGLE",
+    "k": 4,
+    "d": 6,
+    "a": 8,
+    "win": false,
+    "segundos": 1874,
+    "lp": -18,
+    "fb": true
+   },
+   {
+    "key": "mazorhae#las@la2",
+    "at": "2026-12-28T19:35:17.229Z",
+    "champion": "Cho'Gath",
+    "rol": "TOP",
+    "k": 6,
+    "d": 2,
+    "a": 9,
+    "win": true,
+    "segundos": 1694,
+    "mvp": true,
+    "lp": 21
+   },
+   {
+    "key": "lolw#asd@la2",
+    "at": "2026-12-28T19:23:17.229Z",
+    "champion": "Diana",
+    "rol": "MIDDLE",
+    "k": 12,
+    "d": 4,
+    "a": 7,
+    "win": true,
+    "segundos": 1745,
+    "mvp": true,
+    "lp": 23,
+    "quadra": 1
+   },
+   {
+    "key": "haxpad#las@la2",
+    "at": "2026-12-28T19:05:17.229Z",
+    "champion": "Nautilus",
+    "rol": "UTILITY",
+    "k": 1,
+    "d": 8,
+    "a": 11,
+    "win": false,
+    "segundos": 1968,
+    "lp": -19
+   },
+   {
+    "key": "mazorhae#las@la2",
+    "at": "2026-12-28T18:41:17.229Z",
+    "champion": "Cho'Gath",
+    "rol": "TOP",
+    "k": 4,
+    "d": 3,
+    "a": 11,
+    "win": true,
+    "segundos": 1907,
+    "lp": 19
+   },
+   {
+    "key": "ort lonida#023@la2",
+    "at": "2026-12-28T17:59:17.229Z",
+    "champion": "Kai'Sa",
+    "rol": "BOTTOM",
+    "k": 11,
+    "d": 3,
+    "a": 6,
+    "win": true,
+    "segundos": 1812,
+    "mvp": true,
+    "lp": 18,
+    "fb": true
+   },
+   {
+    "key": "princesa#mercy@la2",
+    "at": "2026-12-28T17:35:17.229Z",
+    "champion": "Lux",
+    "rol": "UTILITY",
+    "k": 3,
+    "d": 5,
+    "a": 17,
+    "win": true,
+    "segundos": 1924,
+    "lp": 24
+   },
+   {
+    "key": "ort lonida#023@la2",
+    "at": "2026-12-28T17:05:17.229Z",
+    "champion": "Kai'Sa",
+    "rol": "BOTTOM",
+    "k": 9,
+    "d": 5,
+    "a": 8,
+    "win": true,
+    "segundos": 2133,
+    "lp": 19
+   },
+   {
+    "key": "ant1s3mit4666#skb@la2",
+    "at": "2026-12-28T16:29:17.229Z",
+    "champion": "Yone",
+    "rol": "TOP",
+    "k": 6,
+    "d": 9,
+    "a": 3,
+    "win": false,
+    "segundos": 1788,
+    "lp": -21,
+    "aegis": true
+   },
+   {
+    "key": "jinetecromado#911@la2",
+    "at": "2026-12-28T15:47:17.229Z",
+    "champion": "Hecarim",
+    "rol": "JUNGLE",
+    "k": 9,
+    "d": 2,
+    "a": 12,
+    "win": true,
+    "segundos": 1633,
+    "mvp": true,
+    "lp": 25,
+    "fb": true
+   },
+   {
+    "key": "ronaldinio#las@la2",
+    "at": "2026-12-28T15:29:17.229Z",
+    "champion": "Lee Sin",
+    "rol": "JUNGLE",
+    "k": 8,
+    "d": 3,
+    "a": 10,
+    "win": true,
+    "segundos": 1590,
+    "mvp": true,
+    "lp": 26
+   },
+   {
+    "key": "mazorhae#las@la2",
+    "at": "2026-12-28T15:17:17.229Z",
+    "champion": "Malphite",
+    "rol": "TOP",
+    "k": 4,
+    "d": 0,
+    "a": 17,
+    "win": true,
+    "segundos": 1521,
+    "mvp": true,
+    "lp": 22
+   },
+   {
+    "key": "haxpad#las@la2",
+    "at": "2026-12-28T14:35:17.229Z",
+    "champion": "Leona",
+    "rol": "UTILITY",
+    "k": 2,
+    "d": 4,
+    "a": 21,
+    "win": true,
+    "segundos": 1880,
+    "lp": 20
+   },
+   {
+    "key": "mazorhae#las@la2",
+    "at": "2026-12-28T04:29:17.229Z",
+    "champion": "Cho'Gath",
+    "rol": "TOP",
+    "k": 11,
+    "d": 4,
+    "a": 6,
+    "win": true,
+    "segundos": 2210,
+    "mvp": true,
+    "lp": 20,
+    "penta": 1
+   },
+   {
+    "key": "haxpad#las@la2",
+    "at": "2026-12-28T04:05:17.229Z",
+    "champion": "Nautilus",
+    "rol": "UTILITY",
+    "k": 0,
+    "d": 5,
+    "a": 19,
+    "win": true,
+    "segundos": 2077
+   },
+   {
+    "key": "jinetecromado#911@la2",
+    "at": "2026-12-28T03:35:17.229Z",
+    "champion": "Vi",
+    "rol": "JUNGLE",
+    "k": 3,
+    "d": 7,
+    "a": 9,
+    "win": false,
+    "segundos": 2291,
+    "lp": -17
+   },
+   {
+    "key": "princesa#mercy@la2",
+    "at": "2026-12-28T03:17:17.229Z",
+    "champion": "Morgana",
+    "rol": "UTILITY",
+    "k": 1,
+    "d": 4,
+    "a": 20,
+    "win": true,
+    "segundos": 2166,
+    "lp": 25
+   },
+   {
+    "key": "haxpad#las@la2",
+    "at": "2026-12-28T02:53:17.229Z",
+    "champion": "Thresh",
+    "rol": "UTILITY",
+    "k": 1,
+    "d": 7,
+    "a": 8,
+    "win": false,
+    "segundos": 1645
+   },
+   {
+    "key": "ronaldinio#las@la2",
+    "at": "2026-12-28T02:29:17.229Z",
+    "champion": "Graves",
+    "rol": "JUNGLE",
+    "k": 12,
+    "d": 5,
+    "a": 4,
+    "win": true,
+    "segundos": 1833,
+    "lp": 24
+   },
+   {
+    "key": "lolw#asd@la2",
+    "at": "2026-12-28T02:11:17.229Z",
+    "champion": "Ahri",
+    "rol": "MIDDLE",
+    "k": 5,
+    "d": 6,
+    "a": 6,
+    "win": false,
+    "segundos": 2102,
+    "lp": -20
+   },
+   {
+    "key": "jinetecromado#911@la2",
+    "at": "2026-12-28T01:53:17.229Z",
+    "champion": "Viego",
+    "rol": "JUNGLE",
+    "k": 10,
+    "d": 4,
+    "a": 7,
+    "win": true,
+    "segundos": 1955,
+    "lp": 23
+   },
+   {
+    "key": "ort lonida#023@la2",
+    "at": "2026-12-28T01:17:17.229Z",
+    "champion": "Ezreal",
+    "rol": "BOTTOM",
+    "k": 5,
+    "d": 7,
+    "a": 6,
+    "win": false,
+    "segundos": 1986
+   },
+   {
+    "key": "lolw#asd@la2",
+    "at": "2026-12-28T00:47:17.229Z",
+    "champion": "Diana",
+    "rol": "MIDDLE",
+    "k": 9,
+    "d": 5,
+    "a": 10,
+    "win": true,
+    "segundos": 1899,
+    "lp": 22
+   },
+   {
+    "key": "ort lonida#023@la2",
+    "at": "2026-12-28T00:11:17.229Z",
+    "champion": "Kai'Sa",
+    "rol": "BOTTOM",
+    "k": 13,
+    "d": 4,
+    "a": 5,
+    "win": true,
+    "segundos": 1760,
+    "mvp": true,
+    "lp": 17
+   },
+   {
+    "key": "mazorhae#las@la2",
+    "at": "2026-12-27T23:41:17.229Z",
+    "champion": "Ornn",
+    "rol": "TOP",
+    "k": 2,
+    "d": 3,
+    "a": 14,
+    "win": true,
+    "segundos": 2045
+   },
+   {
+    "key": "jinetecromado#911@la2",
+    "at": "2026-12-27T23:05:17.229Z",
+    "champion": "Hecarim",
+    "rol": "JUNGLE",
+    "k": 7,
+    "d": 3,
+    "a": 13,
+    "win": true,
+    "segundos": 1702,
+    "mvp": true,
+    "lp": 24
+   },
+   {
+    "key": "haxpad#las@la2",
+    "at": "2026-12-27T22:47:17.229Z",
+    "champion": "Nautilus",
+    "rol": "UTILITY",
+    "k": 3,
+    "d": 3,
+    "a": 18,
+    "win": true,
+    "segundos": 2354,
+    "lp": 21
+   },
+   {
+    "key": "ronaldinio#las@la2",
+    "at": "2026-12-27T22:12:00.000Z",
+    "champion": "Lee Sin",
+    "rol": "JUNGLE",
+    "k": 4,
+    "d": 7,
+    "a": 5,
+    "win": false,
+    "segundos": 1700,
+    "lp": -18
+   },
+   {
+    "key": "ant1s3mit4666#skb@la2",
+    "at": "2026-12-27T22:12:00.000Z",
+    "champion": "Yasuo",
+    "rol": "MIDDLE",
+    "k": 7,
+    "d": 8,
+    "a": 2,
+    "win": false,
+    "segundos": 1700,
+    "lp": -18
+   }
+  ]
+ },
+ "demo": true,
+ "carrera": {
+  "desde": "2026-12-16T03:00:00.000Z",
+  "hasta": "2026-12-28T20:41:17.229Z",
+  "pasoMin": 360,
+  "series": {
+   "lolw#asd@la2": {
+    "primero": [2236, 5],
+    "mejor": [2482, 6],
+    "lp": [null, null, 2236, 2272, 2248, 2258, 2258, 2307, 2308, 2308, 2308, 2332, 2336, 2388, 2388, 2371, 2390, 2394, 2394, 2441, 2427, 2420, 2420, 2407, 2444, 2463, 2463, 2432, 2431, 2433, 2433, 2482, 2475, 2450, 2445, 2423, 2435, 2431, 2426, 2430, 2415, 2421, 2417, 2405, 2401, 2367, 2363, 2357, 2359, 2359, 2359, 2382],
+    "tier": "--55555555555555555666666666666666666666666665555555"
+   },
+   "mazorhae#las@la2": {
+    "primero": [2223, 5],
+    "mejor": [3855, 9],
+    "lp": [null, null, null, 2223, 2280, 2323, 2323, 2428, 2462, 2497, 2497, 2550, 2614, 2630, 2630, 2752, 2737, 2805, 2805, 2828, 2879, 2849, 2849, 2931, 2945, 2999, 2999, 3090, 3141, 3181, 3181, 3238, 3286, 3304, 3301, 3351, 3387, 3446, 3443, 3515, 3560, 3615, 3612, 3635, 3663, 3687, 3684, 3741, 3761, 3781, 3781, 3843],
+    "tier": "---5555666666666677777777777777888888888888999999999"
+   },
+   "princesa#mercy@la2": {
+    "primero": [1638, 4],
+    "mejor": [1847, 4],
+    "lp": [null, null, null, null, null, null, null, null, 1638, 1678, 1678, 1665, 1663, 1692, 1692, 1695, 1659, 1702, 1702, 1717, 1693, 1675, 1675, 1689, 1695, 1676, 1676, 1673, 1693, 1664, 1664, 1648, 1658, 1671, 1672, 1672, 1683, 1705, 1706, 1755, 1762, 1755, 1755, 1782, 1789, 1799, 1799, 1798, 1798, 1823, 1823, 1847],
+    "tier": "--------44444444444444444444444444444444444444444444"
+   },
+   "jinetecromado#911@la2": {
+    "primero": [2277, 5],
+    "mejor": [3048, 7],
+    "lp": [null, null, null, 2277, 2291, 2284, 2284, 2252, 2272, 2260, 2260, 2336, 2363, 2371, 2371, 2461, 2459, 2522, 2522, 2552, 2577, 2595, 2595, 2632, 2680, 2734, 2734, 2744, 2765, 2763, 2763, 2804, 2849, 2857, 2864, 2932, 2915, 2967, 2974, 3014, 3036, 3023, 3029, 3023, 2990, 2999, 3005, 3001, 3048, 3031, 3031, 3038],
+    "tier": "---5555555555556666666666666666777777777777777777777"
+   },
+   "ort lonida#023@la2": {
+    "primero": [2313, 5],
+    "mejor": [3562, 8],
+    "lp": [null, 2313, 2313, 2349, 2379, 2383, 2383, 2458, 2468, 2527, 2527, 2548, 2605, 2619, 2619, 2697, 2704, 2757, 2757, 2791, 2830, 2852, 2852, 2892, 2995, 3017, 3017, 3078, 3097, 3100, 3100, 3208, 3221, 3320, 3314, 3421, 3483, 3497, 3491, 3495, 3517, 3516, 3511, 3478, 3458, 3434, 3429, 3378, 3375, 3375, 3375, 3412],
+    "tier": "-555555666666666666677777777777888888888888888888888"
+   },
+   "ronaldinio#las@la2": {
+    "primero": [2195, 5],
+    "mejor": [2414, 6],
+    "lp": [null, null, null, 2195, 2189, 2179, 2179, 2148, 2144, 2141, 2141, 2071, 2062, 2104, 2104, 2141, 2165, 2162, 2162, 2228, 2212, 2229, 2229, 2299, 2298, 2281, 2281, 2335, 2315, 2343, 2343, 2345, 2360, 2342, 2339, 2381, 2374, 2361, 2358, 2361, 2374, 2333, 2330, 2349, 2361, 2336, 2333, 2330, 2336, 2336, 2336, 2414],
+    "tier": "---5555555555555555555555555555555555555555555555556"
+   },
+   "ant1s3mit4666#skb@la2": {
+    "primero": [2177, 5],
+    "mejor": [2243, 5],
+    "lp": [null, null, null, null, 2163, 2165, 2165, 2215, 2197, 2185, 2185, 2189, 2223, 2203, 2203, 2228, 2239, 2242, 2242, 2221, 2192, 2199, 2199, 2215, 2204, 2193, 2193, 2177, 2197, 2162, 2162, 2159, 2157, 2172, 2172, 2118, 2152, 2116, 2115, 2118, 2125, 2077, 2077, 2072, 2072, 2070, 2069, 2048, 2030, 2030, 2030, 2009],
+    "tier": "----555555555555555555555555555555555555555555555555"
+   },
+   "haxpad#las@la2": {
+    "primero": [2097, 5],
+    "mejor": [2956, 7],
+    "lp": [null, null, 2097, 2127, 2120, 2156, 2156, 2231, 2245, 2291, 2291, 2300, 2348, 2376, 2376, 2365, 2369, 2398, 2398, 2402, 2379, 2409, 2409, 2414, 2440, 2428, 2428, 2475, 2500, 2514, 2514, 2569, 2600, 2603, 2590, 2669, 2670, 2669, 2656, 2705, 2694, 2684, 2671, 2707, 2730, 2748, 2735, 2746, 2748, 2770, 2790, 2771],
+    "tier": "--55555555555555555656666666666666666666666666666666"
+   }
+  },
+  "lider": {
+   "key": "mazorhae#las@la2",
+   "desde": "2026-12-25T22:18:25.000Z"
+  },
+  "hace24": {
+   "mazorhae#las@la2": [1, 3741],
+   "ort lonida#023@la2": [2, 3378],
+   "jinetecromado#911@la2": [3, 3001],
+   "haxpad#las@la2": [4, 2746],
+   "lolw#asd@la2": [5, 2357],
+   "ronaldinio#las@la2": [6, 2330],
+   "ant1s3mit4666#skb@la2": [7, 2048],
+   "princesa#mercy@la2": [8, 1798]
+  }
+ },
+ "challenge": {
+  "fin": "2027-03-30T03:00:00.000Z",
+  "premio": "Una skin a elección (ejemplo inventado).",
+  "reglas": {
+   "Cuentas": "Una por persona, sin smurfs (ejemplo inventado)."
+  }
+ }
+}

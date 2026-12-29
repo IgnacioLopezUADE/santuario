@@ -1,3 +1,5 @@
 {
-  "inicio": "2027-01-07"
+  "inicio": "2027-01-07",
+  "cadaMinutos": 5,
+  "cadaMinutosEnPartida": 2
 }

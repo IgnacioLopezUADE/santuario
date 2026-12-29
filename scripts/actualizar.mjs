@@ -1,13 +1,19 @@
 // scripts/actualizar.mjs
-// Lo corre la GitHub Action cada ~5 minutos. Lee data/accounts.json, consulta la API
+// Lo corre la GitHub Action cada pocos minutos. Lee data/accounts.json, consulta la API
 // oficial de Riot (con la key guardada como secret) y escribe data.json, que es lo
 // único que lee la página. La key nunca llega al navegador.
+//
+// Riot permite pocas consultas por minuto (100 cada 2 con una key personal), así que en cada
+// corrida se pide solo lo que cambia: el elo y si está en partida. El nombre, el ícono, el nivel
+// y la maestría se renuevan una vez por hora, y la lista de partidas cuando alguien jugó (ver
+// logros.mjs). Qué se pidió y cuándo se anota en "control", dentro del propio data.json.
 //
 // Uso:  RIOT_API_KEY=RGAPI-... node scripts/actualizar.mjs _site/data.json
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { updateLogros, inicioMs } from './logros.mjs';
+import { updateLogros, inicioMs, summarize, emptyState } from './logros.mjs';
+import { updateHistorial, summarizeHistorial, textoHistorial, anotarLp } from './historial.mjs';
 
 const OUT = process.argv[2] || 'data.json';
 const RIOT_API_KEY = process.env.RIOT_API_KEY || '';
@@ -47,10 +53,24 @@ class RiotError extends Error {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Si se pasa el límite de consultas se espera lo que pide Riot, hasta 2 minutos y medio en total
+// por corrida: más que eso haría vencer el trabajo entero (5 min) y no se publicaría nada.
+let esperaRestante = 150;
+
+// Una key personal permite 100 consultas cada 2 minutos. Se cuentan las de esta corrida y las de la
+// anterior (si fue recién), y con lo que queda se leen partidas; las demás esperan a la próxima.
+// Ninguna corrida lee partidas pasadas las 60, para dejarle lugar a la siguiente.
+const CUPO = 95;
+const CUPO_CORRIDA = 60;
+let pedidos = 0;
+
 export async function riot(url, { fetchImpl = fetch, retries = 2 } = {}) {
+  pedidos += 1;
   const r = await fetchImpl(url, { headers: { 'X-Riot-Token': RIOT_API_KEY } });
   if (r.status === 429 && retries > 0) {
-    const wait = Number(r.headers?.get?.('retry-after') || 5);
+    const wait = Number(r.headers?.get?.('retry-after')) || 5;
+    if (wait > esperaRestante) throw new RiotError(429, 'Se llegó al límite de consultas de Riot; se retoma en la próxima actualización.');
+    esperaRestante -= wait;
     console.log(`  429 de Riot, espero ${wait}s…`);
     await sleep(wait * 1000);
     return riot(url, { fetchImpl, retries: retries - 1 });
@@ -82,24 +102,27 @@ export async function loadDdragon(fetchImpl = fetch) {
 }
 
 // ---------- Una cuenta ----------
-export async function lookup(acc, dd, fetchImpl = fetch) {
+// antes: lo último que se supo de la cuenta. Con soloVivo se toman de ahí los datos que casi no
+// cambian; sin soloVivo se piden de nuevo y "antes" queda para lo que Riot no responda.
+export async function lookup(acc, dd, fetchImpl = fetch, { antes = null, soloVivo = false } = {}) {
   const platform = acc.platform;
   const region = PLATFORM_TO_REGION[platform];
   if (!region) throw new RiotError(400, `Servidor desconocido: ${platform}`);
   const opts = { fetchImpl };
 
-  const account = await riot(
+  const account = soloVivo ? antes : await riot(
     `https://${region}.api.riotgames.com/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(acc.gameName)}/${encodeURIComponent(acc.tagLine)}`,
     opts,
   );
   const puuid = account.puuid;
-  const summoner = await riot(`https://${platform}.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/${puuid}`, opts);
+  const summoner = soloVivo ? null : await riot(`https://${platform}.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/${puuid}`, opts);
 
   let entries = [];
   try {
     entries = await riot(`https://${platform}.api.riotgames.com/lol/league/v4/entries/by-puuid/${puuid}`, opts);
   } catch (e) {
-    if (e.status === 403) throw e;
+    // Si falla, no es que no tenga elo: se avisa para mostrar (y no pisar) lo último conocido.
+    if (e.status !== 404) throw e;
   }
 
   const solo = entries.find((e) => e.queueType === 'RANKED_SOLO_5x5');
@@ -119,15 +142,21 @@ export async function lookup(acc, dd, fetchImpl = fetch) {
       startedAt: game.gameStartTime || 0, // 0 = todavía en pantalla de carga
       queueId: game.gameQueueConfigId ?? null,
       queueLabel: QUEUE_LABELS[game.gameQueueConfigId] || 'partida',
+      equipo: game.gameId && me?.teamId ? `${platform}-${game.gameId}-${me.teamId}` : null, // igual en dos cuentas = mismo equipo
       champion: champ ? { name: champ.name, iconUrl: champ.iconUrl } : null,
     };
   } catch (e) {
-    if (e.status !== 404) console.warn(`  sin dato de partida para ${acc.gameName}: ${e.message}`);
+    if (e.status !== 404) {
+      console.warn(`  sin dato de partida para ${acc.gameName}: ${e.message}`);
+      // No se sabe: queda lo último, pero una sola corrida (si no, quedaría "en partida" para siempre).
+      live = antes?.live && !antes.live.sinConfirmar ? { ...antes.live, sinConfirmar: true } : null;
+    }
   }
 
   // Campeón más jugado: el de más puntos de maestría (Champion-Mastery-V4).
-  let topChampion = null;
-  try {
+  let topChampion = antes?.topChampion || null;
+  let completo = true;
+  if (!soloVivo) try {
     const [top] = await riot(`https://${platform}.api.riotgames.com/lol/champion-mastery/v4/champion-masteries/by-puuid/${puuid}/top?count=1`, opts);
     if (top) {
       const champ = dd.champions[String(top.championId)];
@@ -140,16 +169,17 @@ export async function lookup(acc, dd, fetchImpl = fetch) {
     }
   } catch (e) {
     console.warn(`  sin maestría para ${acc.gameName}: ${e.message}`);
+    completo = false; // se vuelve a pedir en la próxima corrida
   }
 
-  return {
+  const player = {
     puuid,
     gameName: account.gameName,
     tagLine: account.tagLine,
     platform,
     platformLabel: PLATFORM_LABELS[platform] || platform,
-    profileIconUrl: `https://ddragon.leagueoflegends.com/cdn/${dd.version}/img/profileicon/${summoner.profileIconId}.png`,
-    level: summoner.summonerLevel,
+    profileIconUrl: soloVivo ? antes.profileIconUrl : `https://ddragon.leagueoflegends.com/cdn/${dd.version}/img/profileicon/${summoner.profileIconId}.png`,
+    level: soloVivo ? antes.level : summoner.summonerLevel,
     queueType: ranked ? (ranked === solo ? 'solo' : 'flex') : null,
     tier: ranked?.tier ?? null,
     tierLabel: ranked ? (TIER_LABELS[ranked.tier] || ranked.tier) : 'Sin clasificar',
@@ -161,18 +191,31 @@ export async function lookup(acc, dd, fetchImpl = fetch) {
     topChampion,
     live,
   };
+  Object.defineProperty(player, 'completo', { value: completo, enumerable: false });
+  return player;
 }
 
 const keyOf = (a) => `${a.gameName}#${a.tagLine}@${a.platform}`.toLowerCase();
 
 async function loadPrevious(fetchImpl = fetch) {
   if (!PAGES_URL) return null;
-  try {
-    const r = await fetchImpl(`${PAGES_URL}/data.json?t=${Date.now()}`);
-    return r.ok ? await r.json() : null;
-  } catch {
-    return null;
+  // GitHub Pages puede servir data.json con hasta 10 minutos de atraso; la copia del minuto, no.
+  for (const file of [`vivo/${Math.floor(Date.now() / 60_000)}.json`, 'data.json']) {
+    try {
+      const r = await fetchImpl(`${PAGES_URL}/${file}`);
+      if (r.ok) return await r.json();
+    } catch { /* se prueba el siguiente */ }
   }
+  return null;
+}
+
+// Cuentas a las que les toca renovar los datos que casi no cambian: las que no los tienen y,
+// de las que los tienen hace más de una hora, las tres más atrasadas (para no pedir todo junto).
+const RENOVAR_MS = 60 * 60_000;
+function aRenovar(accounts, prevByKey, control, now) {
+  const fijo = (a) => (prevByKey.get(keyOf(a))?.puuid && control.cuentas[keyOf(a)]?.fijo) || 0;
+  const vencidas = accounts.filter((a) => fijo(a) && now - fijo(a) >= RENOVAR_MS).sort((a, b) => fijo(a) - fijo(b)).slice(0, 3);
+  return new Set([...accounts.filter((a) => !fijo(a)), ...vencidas].map(keyOf));
 }
 
 // ---------- Main ----------
@@ -180,10 +223,15 @@ export async function run({ accounts, fetchImpl = fetch, previous = undefined } 
   const prev = previous === undefined ? await loadPrevious(fetchImpl) : previous;
   const prevByKey = new Map((prev?.players || []).map((p) => [keyOf(p), p]));
   const dd = await loadDdragon(fetchImpl);
+  const antesDeEsta = pedidos;
+  const recien = Date.now() - Date.parse(prev?.generatedAt) < 3 * 60_000 ? prev?.control?.pedidos || 0 : 0;
 
   const players = [];
   const errors = [];
   let notice = null;
+  // Copia: lo que no se llegue a consultar conserva la marca anterior y se retoma después.
+  const control = structuredClone({ barrido: 0, cuentas: {}, ...prev?.control });
+  const renovar = aRenovar(accounts, prevByKey, control, Date.now());
 
   if (!RIOT_API_KEY) notice = 'Falta el secret RIOT_API_KEY en el repositorio.';
 
@@ -196,7 +244,16 @@ export async function run({ accounts, fetchImpl = fetch, previous = undefined } 
     }
     try {
       console.log(`→ ${label} (${acc.platform})`);
-      players.push(await lookup(acc, dd, fetchImpl));
+      const antes = prevByKey.get(keyOf(acc)) || null;
+      const soloVivo = !renovar.has(keyOf(acc));
+      const p = await lookup(acc, dd, fetchImpl, { antes, soloVivo }).catch((e) => {
+        // 400: el puuid guardado es de otra key (cada key tiene los suyos). Se pide todo de nuevo.
+        if (!soloVivo || e.status !== 400) throw e;
+        return lookup(acc, dd, fetchImpl, { antes });
+      });
+      players.push(p);
+      const marca = (control.cuentas[keyOf(p)] ||= {});
+      if (p.completo && (!soloVivo || p.puuid !== antes.puuid)) marca.fijo = Date.now();
     } catch (e) {
       const old = prevByKey.get(keyOf(acc));
       if (e.status === 403) notice = e.message;
@@ -212,9 +269,33 @@ export async function run({ accounts, fetchImpl = fetch, previous = undefined } 
     await sleep(150);
   }
 
-  const data = { generatedAt: new Date().toISOString(), ddragonVersion: dd.version, notice, players, errors };
+  const vigentes = new Set(players.map(keyOf));
+  for (const key of Object.keys(control.cuentas)) if (!vigentes.has(key)) delete control.cuentas[key];
+  const data = { generatedAt: new Date().toISOString(), ddragonVersion: dd.version, notice, players, errors, control };
   Object.defineProperty(data, 'champions', { value: dd.champions, enumerable: false });
+  Object.defineProperty(data, 'usadas', { value: () => pedidos - antesDeEsta, enumerable: false });
+  Object.defineProperty(data, 'cupo', { value: () => Math.min(CUPO_CORRIDA, CUPO - recien) - data.usadas(), enumerable: false });
   return data;
+}
+
+// Historial de elo (data/historial.json). Si el archivo existe pero no se puede leer, no se
+// toca: empezar uno nuevo encima borraría lo que ya se anotó.
+export async function actualizarHistorial(data, inicio, path = 'data/historial.json') {
+  let before = null;
+  let beforeText = '';
+  try {
+    beforeText = await readFile(path, 'utf8');
+    before = JSON.parse(beforeText);
+  } catch (e) {
+    if (e.code !== 'ENOENT') { console.warn('No pude leer el historial, lo dejo como está:', e.message); return null; }
+  }
+  const now = Date.parse(data.generatedAt);
+  const state = data.notice ? before : updateHistorial(before, data.players, now);
+  if (!state) return null;
+  const next = textoHistorial(state);
+  if (!data.notice && next !== beforeText.replace(/\r\n/g, '\n')) await writeFile(path, next);
+  anotarLp(state, data.logros?.ultimas);
+  return inicio ? summarizeHistorial(state, data.players, { inicio, now }) : null;
 }
 
 async function readJson(path, fallback) {
@@ -232,6 +313,8 @@ if (isMain) {
   const reinicio = raw.reinicio && Date.now() >= inicioMs(raw.reinicio);
   const config = { ...raw, inicio: reinicio ? raw.reinicio : raw.inicio };
   if (reinicio) console.log(`Logros: temporada nueva desde ${raw.reinicio}.`);
+  // Para la sección "Reglas" de la página (lo que no esté cargado no se muestra).
+  data.challenge = { fin: raw.fin || null, premio: raw.premio || null, reglas: raw.reglas || null };
   const before = await readJson('data/logros.json', null);
   // Se guarda el texto original: updateLogros modifica el estado en el lugar.
   const beforeText = before ? JSON.stringify(before, null, 1) + '\n' : '';
@@ -239,7 +322,7 @@ if (isMain) {
     try {
       const { state, summary } = await updateLogros({
         state: before, config, players: data.players, champions: data.champions,
-        riot: (url) => riot(url),
+        riot: (url) => riot(url), control: data.control, cupo: data.cupo,
       });
       data.logros = summary;
       const next = JSON.stringify(state, null, 1) + '\n';
@@ -248,13 +331,23 @@ if (isMain) {
       console.warn('No pude actualizar los logros:', e.message);
     }
   }
-  if (!data.logros && before) {
-    const { summarize } = await import('./logros.mjs');
-    data.logros = summarize(before, Date.now() >= inicioMs(before.inicio));
+  // Sin Riot (key vencida, caída) quedan los logros guardados. Si justo cambió la fecha de inicio,
+  // esos ya no valen: arrancan vacíos, para que la página muestre igual que el challenge empezó.
+  if (!data.logros && (before || config.inicio)) {
+    const base = before && (!config.inicio || before.inicio === config.inicio) ? before : emptyState(config.inicio);
+    data.logros = summarize(base, Date.now() >= inicioMs(base.inicio));
   }
 
+  try {
+    const carrera = await actualizarHistorial(data, config.inicio);
+    if (carrera) data.carrera = carrera;
+  } catch (e) {
+    console.warn('No pude actualizar el historial:', e.message);
+  }
+
+  data.control.pedidos = data.usadas();
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(data));
   const enPartida = data.players.filter((p) => p.live).length;
-  console.log(`✓ ${data.players.length} cuentas, ${enPartida} en partida, ${data.errors.length} con error.${data.notice ? ' Aviso: ' + data.notice : ''}`);
+  console.log(`✓ ${data.players.length} cuentas, ${enPartida} en partida, ${data.errors.length} con error, ${data.control.pedidos} consultas a Riot.${data.notice ? ' Aviso: ' + data.notice : ''}`);
 }

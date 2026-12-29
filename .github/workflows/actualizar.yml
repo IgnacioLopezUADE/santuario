@@ -1,30 +1,40 @@
 name: Actualizar y publicar
 
+# GitHub no cumple el horario de "schedule": pide cada 5 min y corre cada varias horas. Por eso
+# cada corrida, al terminar, espera unos minutos y lanza la siguiente (trabajo "siguiente").
+# El horario queda de respaldo: si la cadena se corta, la vuelve a arrancar.
+# Cada cuánto se actualiza se cambia en data/challenge.json ("cadaMinutos" y, mientras alguien
+# está jugando, "cadaMinutosEnPartida"; "cadaMinutos": 0 apaga la cadena).
 on:
   schedule:
-    - cron: '*/5 * * * *'   # GitHub lo corre "cada 5 min" como mínimo; en la práctica puede demorar más
+    - cron: '*/5 * * * *'
   push:
     branches: [main]        # se dispara al agregar/quitar cuentas desde el modo administrador
-  workflow_dispatch:        # botón "Run workflow" en la pestaña Actions
+  workflow_dispatch:        # botón "Run workflow" en la pestaña Actions, y la cadena
 
-permissions:
-  contents: write   # para guardar data/logros.json
-  pages: write
-  id-token: write
-
-concurrency:
-  group: santuario
-  cancel-in-progress: false
+permissions: {}   # cada trabajo pide solo lo suyo
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write   # para guardar data/logros.json y data/historial.json
+      pages: write
+      id-token: write
+    # Solo este trabajo hace fila: la espera va aparte, así agregar una cuenta se publica enseguida.
+    concurrency:
+      group: santuario
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+    outputs:
+      minutos: ${{ steps.ritmo.outputs.minutos }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # lo último, aunque la corrida haya esperado en la fila
 
       - uses: actions/setup-node@v4
         with:
@@ -40,7 +50,8 @@ jobs:
           cp -r img data _site/
           touch _site/.nojekyll
           # versión en los archivos para que el navegador no muestre una copia vieja
-          V="${GITHUB_SHA::7}"
+          # (sale de su contenido: cambia solo cuando cambia la página, no con cada dato nuevo)
+          V="$(cat style.css app.js | sha1sum | cut -c1-7)"
           sed -i "s#href=\"style.css\"#href=\"style.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" _site/index.html
 
       - name: Consultar la API de Riot
@@ -49,19 +60,39 @@ jobs:
           PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: node scripts/actualizar.mjs _site/data.json
 
-      - name: Guardar logros
+      # Depende de si hay alguien jugando, por eso va después de consultar.
+      - id: ritmo
+        name: Ver en cuánto volver a actualizar
+        if: ${{ !cancelled() }}
+        env:
+          CON_KEY: ${{ secrets.RIOT_API_KEY != '' }}
+        run: node scripts/ritmo.mjs _site/data.json >> "$GITHUB_OUTPUT"
+
+      # GitHub Pages puede servir un archivo con hasta 10 minutos de atraso (max-age=600) y no se
+      # puede cambiar. Una dirección que nadie pidió todavía sí sale al día: se publica una copia
+      # de los datos por minuto, desde ahora hasta después de la próxima corrida, y la página pide
+      # la del minuto en que está.
+      - name: Copias por minuto de los datos
         run: |
-          [ -f data/logros.json ] || exit 0
-          if git ls-files --error-unmatch data/logros.json >/dev/null 2>&1 && git diff --quiet -- data/logros.json; then exit 0; fi
+          mkdir -p _site/vivo
+          M=$(( $(date +%s) / 60 ))
+          for i in $(seq -3 40); do cp _site/data.json "_site/vivo/$(( M + i )).json"; done
+
+      - name: Guardar logros e historial
+        run: |
+          for f in data/logros.json data/historial.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/logros.json
-          git commit -m "Actualizar logros"
+          git commit -q -m "Actualizar logros e historial"
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
-          echo "::warning::No se pudo guardar data/logros.json; se reintenta en la próxima corrida."
+          echo "::warning::No se pudieron guardar los logros y el historial; se reintenta en la próxima corrida."
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -79,3 +110,49 @@ jobs:
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  # Espera y lanza la próxima corrida. Hay una sola espera a la vez: la más nueva reemplaza a la
+  # anterior. Para cortar la cadena: "cadaMinutos": 0 en data/challenge.json, o Actions →
+  # Actualizar y publicar → "Disable workflow" (eso además apaga todo lo demás).
+  siguiente:
+    needs: publicar
+    # !cancelled() y no always(): con always() las esperas viejas no se podrían cancelar.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.publicar.outputs.minutos != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      actions: write   # para lanzar la próxima corrida
+    concurrency:
+      group: santuario-siguiente
+      cancel-in-progress: true
+    steps:
+      - name: Esperar y lanzar la próxima
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTOS: ${{ needs.publicar.outputs.minutos }}
+          RESULTADO: ${{ needs.publicar.result }}
+        run: |
+          MIN="${MINUTOS:-5}"
+          # Si la publicación falló, se espera más: así un problema largo no llena de correos.
+          if [ "$RESULTADO" != "success" ]; then MIN=30; fi
+          echo "Próxima actualización en unos $MIN min."
+          sleep $(( MIN * 60 - 45 ))   # publicar tarda unos 45 segundos
+          W="repos/$GITHUB_REPOSITORY/actions"
+          # A veces GitHub acepta la corrida pero tarda 8 o 9 minutos en empezarla: si en un minuto
+          # no tiene ningún trabajo armado, se lanza otra. Si después arrancan las dos no pasa nada:
+          # publican en fila y queda una sola espera.
+          for i in 1 2 3; do
+            if gh api -X POST "$W/workflows/actualizar.yml/dispatches" -f ref=main; then
+              for j in $(seq 12); do
+                sleep 5
+                ID="$(gh api "$W/workflows/actualizar.yml/runs?per_page=1" --jq '.workflow_runs[0].id' || true)"
+                if [ -z "$ID" ] || [ "$ID" = "$GITHUB_RUN_ID" ]; then continue; fi
+                TRABAJOS="$(gh api "$W/runs/$ID/jobs" --jq '.total_count' || true)"
+                if [ "${TRABAJOS:-0}" -gt 0 ]; then echo "Arrancó la corrida $ID."; exit 0; fi
+              done
+              echo "La corrida lanzada no arranca; se lanza otra."
+            else
+              sleep 20
+            fi
+          done
+          echo "::warning::La próxima corrida no arrancó enseguida; si no lo hace, la retoma el horario de GitHub."
