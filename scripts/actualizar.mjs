@@ -12,7 +12,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { updateLogros, inicioMs } from './logros.mjs';
+import { updateLogros, inicioMs, summarize, emptyState } from './logros.mjs';
 import { updateHistorial, summarizeHistorial, textoHistorial, anotarLp } from './historial.mjs';
 
 const OUT = process.argv[2] || 'data.json';
@@ -331,9 +331,11 @@ if (isMain) {
       console.warn('No pude actualizar los logros:', e.message);
     }
   }
-  if (!data.logros && before) {
-    const { summarize } = await import('./logros.mjs');
-    data.logros = summarize(before, Date.now() >= inicioMs(before.inicio));
+  // Sin Riot (key vencida, caída) quedan los logros guardados. Si justo cambió la fecha de inicio,
+  // esos ya no valen: arrancan vacíos, para que la página muestre igual que el challenge empezó.
+  if (!data.logros && (before || config.inicio)) {
+    const base = before && (!config.inicio || before.inicio === config.inicio) ? before : emptyState(config.inicio);
+    data.logros = summarize(base, Date.now() >= inicioMs(base.inicio));
   }
 
   try {
