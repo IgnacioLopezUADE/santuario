@@ -123,7 +123,7 @@ La sección se arma sola con las fechas de `data/challenge.json`. Ahí también 
 
 Debajo de los logros, una línea por cuenta con su elo de Solo/Duo desde el inicio del challenge. La del líder va en rosa; al señalar o tocar un nombre se enciende su línea, y al recorrer el gráfico se ve el elo de todos en ese momento. En la tabla, el número chiquito debajo del puesto dice cuántos puestos subió o bajó cada uno en las últimas 24 horas.
 
-- Riot no da el elo de días anteriores: se anota en `data/historial.json` cada vez que cambia. **No borres ese archivo**, lo que se pierde no se puede recuperar.
+- Riot no da el elo de días anteriores: se anota en `data/historial.json` cada vez que cambia. Ese archivo y `data/logros.json` viven en la rama **`datos`**, que tiene siempre un solo commit (la Action lo reemplaza), así `main` no se llena de commits automáticos. **No borres esa rama**: lo que se pierde no se puede recuperar.
 - Aparece cuando arranca el challenge (la fecha `"inicio"` de `data/challenge.json`), aunque el elo se empieza a anotar antes.
 - Cuando Riot reinicia la temporada, el elo anterior deja de mostrarse solo.
 
@@ -146,7 +146,7 @@ Debajo de las últimas partidas, en cuatro grupos: **La escalada** (primeros en 
 
 - Cuentan las partidas de Solo/Duo desde la fecha `"inicio"` de `data/challenge.json`. **Si cambiás la fecha, los logros arrancan de cero.**
 - `"reinicio"`: el día que empieza la temporada. Ese día los logros se borran solos y empiezan a contar desde cero (puesto en el 7 de enero de 2027; si Riot confirma otra fecha, cambiala ahí).
-- El estado se guarda en `data/logros.json`; lo actualiza la Action sola, no hace falta tocarlo.
+- El estado se guarda en `data/logros.json`, en la rama `datos`; lo actualiza la Action sola, no hace falta tocarlo.
 - MVP: Riot no da ese dato, así que es el de mejor KDA del equipo ganador.
 
 ## Si usás dominio propio
@@ -167,7 +167,7 @@ Escribí el repo a mano al principio de `app.js`: `const CONFIG = { repo: 'usuar
 ├── index.html / style.css / app.js   # la página
 ├── data/accounts.json                # lista de cuentas
 ├── data/challenge.json               # fecha de inicio y cada cuánto se actualiza
-├── data/historial.json               # elo de cada cuenta a lo largo del tiempo (lo escribe la Action)
+├── data/historial.json               # elo de cada cuenta (en la rama datos; lo escribe la Action)
 ├── img/ranks/                        # emblemas de elo (opcional)
 ├── scripts/actualizar.mjs            # consulta Riot y genera data.json (sin dependencias)
 ├── scripts/logros.mjs                # lee las partidas y arma logros, estadísticas y dúos

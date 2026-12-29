@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write   # para guardar data/logros.json y data/historial.json
+      contents: write   # para guardar data/logros.json y data/historial.json en la rama datos
       pages: write
       id-token: write
     # Solo este trabajo hace fila: la espera va aparte, así agregar una cuenta se publica enseguida.
@@ -35,6 +35,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # lo último, aunque la corrida haya esperado en la fila
+
+      # Los logros y el historial de elo viven en la rama "datos", que tiene siempre un solo
+      # commit: así main no se llena de commits automáticos cada vez que cambia el elo de alguien.
+      - name: Traer los datos guardados
+        run: |
+          if git fetch -q --depth=1 origin datos; then
+            git checkout FETCH_HEAD -- data/logros.json data/historial.json 2>/dev/null || true
+            git reset -q -- data/logros.json data/historial.json 2>/dev/null || true
+          else
+            echo "Todavía no existe la rama datos: se arranca de cero."
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -78,21 +89,24 @@ jobs:
           M=$(( $(date +%s) / 60 ))
           for i in $(seq -3 40); do cp _site/data.json "_site/vivo/$(( M + i )).json"; done
 
+      # Reemplaza el único commit de la rama "datos" (nunca toca main). Si no cambió nada, no sube nada.
       - name: Guardar logros e historial
         run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/datos.index"
+          git read-tree --empty
           for f in data/logros.json data/historial.json; do
-            if [ -f "$f" ]; then git add "$f"; fi
+            if [ -f "$f" ]; then git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),$f"; fi
           done
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Actualizar logros e historial"
-          for i in 1 2 3; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 3
-          done
-          echo "::warning::No se pudieron guardar los logros y el historial; se reintenta en la próxima corrida."
+          TREE="$(git write-tree)"
+          ANTES="$(git ls-remote origin refs/heads/datos | cut -f1)"
+          if [ -n "$ANTES" ]; then
+            git fetch -q --depth=1 origin datos
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$TREE" ]; then echo "Sin cambios."; exit 0; fi
+          fi
+          C="$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$TREE" -m "Datos del challenge (logros e historial)")"
+          # --force-with-lease: solo reemplaza si nadie la cambió mientras tanto.
+          git push -q --force-with-lease="refs/heads/datos:$ANTES" origin "$C:refs/heads/datos" \
+            || echo "::warning::No se pudieron guardar los logros y el historial; se reintenta en la próxima corrida."
 
       - uses: actions/upload-pages-artifact@v3
         with:

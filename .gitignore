@@ -2,3 +2,6 @@ _site/
 /data.json
 node_modules/
 .env
+# viven en la rama "datos" (los escribe la Action)
+data/logros.json
+data/historial.json
