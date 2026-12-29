@@ -38,14 +38,28 @@ jobs:
 
       # Los logros y el historial de elo viven en la rama "datos", que tiene siempre un solo
       # commit: así main no se llena de commits automáticos cada vez que cambia el elo de alguien.
+      # Si no se pueden bajar, la corrida se corta acá: seguir sin ellos haría que al final se
+      # guarde un historial vacío encima del bueno, y el elo de días anteriores no se recupera.
       - name: Traer los datos guardados
         run: |
-          if git fetch -q --depth=1 origin datos; then
-            git checkout FETCH_HEAD -- data/logros.json data/historial.json 2>/dev/null || true
-            git reset -q -- data/logros.json data/historial.json 2>/dev/null || true
-          else
-            echo "Todavía no existe la rama datos: se arranca de cero."
-          fi
+          for i in 1 2 3; do
+            R=0
+            git ls-remote --exit-code origin refs/heads/datos > /dev/null || R=$?
+            if [ "$R" = 2 ]; then   # 2 = GitHub respondió y la rama no existe (primera vez)
+              echo "Todavía no existe la rama datos: se arranca de cero."
+              exit 0
+            fi
+            if [ "$R" = 0 ] && git fetch -q --depth=1 origin refs/heads/datos; then
+              for f in data/logros.json data/historial.json; do
+                if [ -n "$(git ls-tree FETCH_HEAD -- "$f")" ]; then git show "FETCH_HEAD:$f" > "$f"; fi
+              done
+              echo "DATOS_BASE=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::No se pudieron bajar los datos guardados. No se cambió nada; se reintenta en la próxima corrida."
+          exit 1
 
       - uses: actions/setup-node@v4
         with:
@@ -98,14 +112,11 @@ jobs:
             if [ -f "$f" ]; then git update-index --add --cacheinfo "100644,$(git hash-object -w "$f"),$f"; fi
           done
           TREE="$(git write-tree)"
-          ANTES="$(git ls-remote origin refs/heads/datos | cut -f1)"
-          if [ -n "$ANTES" ]; then
-            git fetch -q --depth=1 origin datos
-            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$TREE" ]; then echo "Sin cambios."; exit 0; fi
-          fi
+          if [ -n "$DATOS_BASE" ] && [ "$(git rev-parse "$DATOS_BASE^{tree}")" = "$TREE" ]; then echo "Sin cambios."; exit 0; fi
           C="$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$TREE" -m "Datos del challenge (logros e historial)")"
-          # --force-with-lease: solo reemplaza si nadie la cambió mientras tanto.
-          git push -q --force-with-lease="refs/heads/datos:$ANTES" origin "$C:refs/heads/datos" \
+          # --force-with-lease: solo reemplaza los datos que se bajaron al principio de esta corrida. Si
+          # la rama cambió mientras tanto, o existe y no se había bajado, GitHub rechaza la subida.
+          git push -q --force-with-lease="refs/heads/datos:$DATOS_BASE" origin "$C:refs/heads/datos" \
             || echo "::warning::No se pudieron guardar los logros y el historial; se reintenta en la próxima corrida."
 
       - uses: actions/upload-pages-artifact@v3
