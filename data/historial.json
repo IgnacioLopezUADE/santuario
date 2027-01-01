@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "cuentas": {
+  "lolw#asd@la2": {"gameName": "lolw", "tagLine": "asd", "puntos": [
+   [1798510034,"EMERALD","IV",36,347],
+   [1798666533,"EMERALD","IV",55,348],
+   [1798668938,"EMERALD","IV",34,349],
+   [1798671039,"EMERALD","IV",53,350],
+   [1798746934,"EMERALD","IV",72,351],
+   [1798753833,"EMERALD","IV",92,352]
+  ]},
+  "mazorhae#las@la2": {"gameName": "Mazorhae", "tagLine": "LAS", "puntos": [
+   [1798510034,"DIAMOND","II",75,152]
+  ]},
+  "princesa#mercy@la2": {"gameName": "princesa", "tagLine": "mercy", "puntos": [
+   [1798510034,"GOLD","IV",70,11],
+   [1798597240,"GOLD","III",1,12]
+  ]},
+  "jinetecromado#911@la2": {"gameName": "JINETECROMADO", "tagLine": "911", "puntos": [
+   [1798510034,"DIAMOND","IV",73,272]
+  ]},
+  "ort lonida#023@la2": {"gameName": "ORT Lonida", "tagLine": "023", "puntos": [
+   [1798510034,"DIAMOND","II",94,93],
+   [1798829728,"DIAMOND","I",23,94],
+   [1798842334,"DIAMOND","I",10,95]
+  ]},
+  "ronaldinio#las@la2": {"gameName": "RONALDINIO", "tagLine": "LAS", "puntos": [
+   [1798510034,"EMERALD","I",41,246],
+   [1798674336,"EMERALD","I",21,247],
+   [1798692043,"EMERALD","I",41,248],
+   [1798749064,"EMERALD","I",61,249],
+   [1798750241,"EMERALD","I",61,250]
+  ]},
+  "ant1s3mit4666#skb@la2": {"gameName": "ANT1S3MIT4666", "tagLine": "SKB", "puntos": [
+   [1798510034,"PLATINUM","IV",34,119]
+  ]},
+  "haxpad#las@la2": {"gameName": "HaxPad", "tagLine": "LAS", "puntos": [
+   [1798510034,"EMERALD","I",50,548]
+  ]},
+  "barrelylegal#las@la2": {"gameName": "BarrelyLegal", "tagLine": "LAS", "puntos": [
+   [1798510034,"PLATINUM","III",61,25],
+   [1798676453,"PLATINUM","III",91,26],
+   [1798678859,"PLATINUM","III",81,27],
+   [1798688738,"PLATINUM","III",71,28],
+   [1798746934,"PLATINUM","II",1,29],
+   [1798749064,"PLATINUM","III",90,30],
+   [1798750538,"PLATINUM","III",79,31],
+   [1798750855,"PLATINUM","III",90,31],
+   [1798753833,"PLATINUM","II",18,32]
+  ]}
+ }
+}
